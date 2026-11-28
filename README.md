@@ -26,6 +26,7 @@ only trusted people are let in. That is the job this does for deal documents.
 - SOC 2 readiness review: [docs/soc2-readiness.md](docs/soc2-readiness.md)
 - Security policy: [SECURITY.md](SECURITY.md)
 - API reference: [docs/api.md](docs/api.md)
+- Glossary of technical words: [docs/glossary.md](docs/glossary.md)
 - Design: [docs/superpowers/specs/2026-11-28-hornburg-data-room-design.md](docs/superpowers/specs/2026-11-28-hornburg-data-room-design.md)
 
 ## Security

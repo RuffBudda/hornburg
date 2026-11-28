@@ -103,6 +103,15 @@
   p { orphans: 3; widows: 3; }
   li { break-inside: avoid; }
   thead { display: table-header-group; }
+
+  .gloss { columns: 3; column-gap: 6mm; margin: 0; font-family: "IBM Plex Sans", Arial, sans-serif; font-size: 8.3pt; line-height: 1.42; }
+  .term { break-inside: avoid; margin: 0 0 6.5pt; } .term dt { font-weight: 600; color: var(--ink); } .term dd { margin: 0; color: var(--text); }
+  @page closing { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+  .closing { page: closing; break-before: page; position: relative; width: 210mm; height: 296mm; overflow: hidden; font-family: "IBM Plex Sans", Arial, sans-serif; }
+  .closing-body { position: absolute; left: 24mm; top: 70mm; width: 130mm; }
+  .closing h2 { border: 0; font-size: 22pt; margin: 0 0 12pt; padding: 0; }
+  .closing ol { padding-left: 15pt; margin: 0 0 16pt; font-size: 10.5pt; line-height: 1.55; } .closing li { margin-bottom: 6pt; }
+  .closing dl { margin: 0; font-size: 9.6pt; } .closing dl div { display: flex; gap: 10pt; padding: 5pt 0; border-top: .5pt solid var(--line); } .closing dl dt { flex: 0 0 34mm; color: var(--muted); } .closing dl dd { margin: 0; color: var(--ink); }
 </style>
 </head>
 <body>
@@ -805,30 +814,112 @@ npm test             <span class="c"># 55 automated checks</span></pre>
 
 <section>
 <h2 id="s13">13. Words used in this guide</h2>
-<table>
-<thead>  <tr><th style="width:27%">Word</th><th>What it means here</th></tr>
-</thead>
-  <tr><td><b>Archive</b></td><td>To close a room for good. People outside the firm lose access; the firm can still read it.</td></tr>
-  <tr><td><b>Audit trail (logbook)</b></td><td>A list of everything anyone did in a room, with time and internet address. It cannot be edited from inside Hornburg.</td></tr>
-  <tr><td><b>Back end</b></td><td>The part of the software that runs on Cloudflare and enforces the rules.</td></tr>
-  <tr><td><b>Bucket</b></td><td>Cloudflare's word for a place that stores files. Hornburg has one, called the vault in this guide.</td></tr>
-  <tr><td><b>Cloudflare</b></td><td>The company whose worldwide network Hornburg runs on. The firm pays Cloudflare directly.</td></tr>
-  <tr><td><b>Data room</b></td><td>A secure online place where a seller shares confidential documents with possible buyers during a deal.</td></tr>
-  <tr><td><b>Deploy</b></td><td>To publish the software to Cloudflare so people can use it.</td></tr>
-  <tr><td><b>Durable Object</b></td><td>Cloudflare's name for a small private program with its own database. Hornburg starts one for each room.</td></tr>
-  <tr><td><b>Encryption</b></td><td>Scrambling information so that only someone with the key can read it.</td></tr>
-  <tr><td><b>Front end</b></td><td>The screens people see in their browser.</td></tr>
-  <tr><td><b>GitHub</b></td><td>A website that stores the code and the history of every change to it.</td></tr>
-  <tr><td><b>Internet (IP) address</b></td><td>The number that identifies where a person connected from. It appears in the watermark and the logbook.</td></tr>
-  <tr><td><b>Penetration test</b></td><td>Hiring specialists to try to break in and report what they find.</td></tr>
-  <tr><td><b>Right</b></td><td>What a team may do with a folder or document: nothing, view, download, or original.</td></tr>
-  <tr><td><b>SOC 2</b></td><td>A report by an independent auditor on how well a company protects its customers' data.</td></tr>
-  <tr><td><b>Team</b></td><td>A group of outside people who share the same rights, such as one bidder.</td></tr>
-  <tr><td><b>Two-step sign-in</b></td><td>Signing in with a password and then a six-digit code from an app on your phone.</td></tr>
-  <tr><td><b>Watermark</b></td><td>Text printed faintly across a page. Here it names the reader.</td></tr>
-  <tr><td><b>Worker</b></td><td>Cloudflare's name for a program that runs on its network only when someone makes a request. Hornburg is one.</td></tr>
-</table>
+<p>Every technical word in this guide and in the code repository, in alphabetical order. The same list is in the repository as <code>docs/glossary.md</code>.</p>
+<dl class="gloss">
+<div class="term"><dt>API</dt><dd>The set of requests the screens can make to the back end, such as "list this room's folders". Hornburg's is documented in docs/api.md.</dd></div>
+<div class="term"><dt>Archive (a room)</dt><dd>To close a room for good. People outside the firm lose access; firm admins can still read it.</dd></div>
+<div class="term"><dt>Archive (the file)</dt><dd>One zip file holding every original document in a room, the document index and the logbook.</dd></div>
+<div class="term"><dt>Audit trail (logbook)</dt><dd>The list of everything anyone did in a room, with the time and internet address. It cannot be edited from inside Hornburg.</dd></div>
+<div class="term"><dt>Authenticator app</dt><dd>A phone app, such as Google Authenticator or 1Password, that shows a new six-digit code every 30 seconds for two-step sign-in.</dd></div>
+<div class="term"><dt>Automated test</dt><dd>A small program that checks one rule still holds, for example that a team sees nothing until it is given a right. Hornburg has 55.</dd></div>
+<div class="term"><dt>Back end</dt><dd>The part of the software that runs on Cloudflare and enforces the rules. The code is in src/.</dd></div>
+<div class="term"><dt>Backup</dt><dd>A second copy kept somewhere else in case the first is lost. Hornburg has no backup routine of its own yet.</dd></div>
+<div class="term"><dt>Bandwidth</dt><dd>The amount of data sent over the internet. Many providers charge for it; see Egress.</dd></div>
+<div class="term"><dt>Binding</dt><dd>The setting that lets the Worker use a Cloudflare service, such as the database or the bucket. Listed in wrangler.jsonc.</dd></div>
+<div class="term"><dt>Bootstrap token</dt><dd>A secret value asked for once, when the first firm is created, so a stranger cannot claim a new installation.</dd></div>
+<div class="term"><dt>Browser</dt><dd>The program used to visit websites, such as Chrome, Safari or Edge. Hornburg needs nothing else installed.</dd></div>
+<div class="term"><dt>Bucket</dt><dd>Cloudflare's word for a place that stores files. Hornburg has one, called the vault in this guide.</dd></div>
+<div class="term"><dt>Bulk download</dt><dd>Downloading a whole folder as one zip file. Each document in it is stamped for the person downloading.</dd></div>
+<div class="term"><dt>CI (continuous integration)</dt><dd>Running the automated tests on GitHub every time the code changes. Written for Hornburg but not yet switched on.</dd></div>
+<div class="term"><dt>Cloudflare</dt><dd>The company whose worldwide network Hornburg runs on. The firm pays Cloudflare directly.</dd></div>
+<div class="term"><dt>Code</dt><dd>The written instructions that make up the software.</dd></div>
+<div class="term"><dt>Command line (terminal)</dt><dd>A window where instructions are typed instead of clicked. Deploying Hornburg uses it.</dd></div>
+<div class="term"><dt>Commit</dt><dd>One recorded change to the code, with who made it and when.</dd></div>
+<div class="term"><dt>Content Security Policy</dt><dd>A rule the site sends to the browser saying what it may load. Hornburg's forbids anything from other websites.</dd></div>
+<div class="term"><dt>Cookie</dt><dd>A small value the browser keeps to show that someone is signed in. Hornburg's cannot be read by scripts on the page.</dd></div>
+<div class="term"><dt>CPU time</dt><dd>How long Cloudflare's computers spend working on a request. Stamping pages is what uses it.</dd></div>
+<div class="term"><dt>CSV</dt><dd>A plain spreadsheet file that Excel can open. Reports and logs export in this format.</dd></div>
+<div class="term"><dt>D1</dt><dd>Cloudflare's database service. Hornburg uses it for the short shared records: firms, people, sessions and the list of rooms.</dd></div>
+<div class="term"><dt>Data room</dt><dd>A secure online place where a seller shares confidential documents with possible buyers during a deal.</dd></div>
+<div class="term"><dt>Database</dt><dd>An organised store of records, such as the list of people or the logbook.</dd></div>
+<div class="term"><dt>Dependabot</dt><dd>A GitHub feature that proposes updates when a piece of software Hornburg relies on has a newer or safer version.</dd></div>
+<div class="term"><dt>Dependency</dt><dd>Software written by others that Hornburg relies on, such as the library that edits PDFs.</dd></div>
+<div class="term"><dt>Deploy</dt><dd>To publish the software to Cloudflare so people can use it.</dd></div>
+<div class="term"><dt>Document index</dt><dd>The numbered list of folders and documents in a room, such as 2.1 and 2.2.</dd></div>
+<div class="term"><dt>Durable Object</dt><dd>Cloudflare's name for a small private program with its own database. Hornburg starts one for each room.</dd></div>
+<div class="term"><dt>Egress</dt><dd>The charge some providers make for data leaving their storage, in other words for downloads. Cloudflare R2 does not charge it.</dd></div>
+<div class="term"><dt>Encryption</dt><dd>Scrambling information so that only someone with the key can read it. "At rest" means while stored; "in transit" means while travelling over the internet.</dd></div>
+<div class="term"><dt>Erase (a room)</dt><dd>To delete an archived room permanently: its files, its records and its logbook.</dd></div>
+<div class="term"><dt>Freeze (a room)</dt><dd>To pause outside access to a room without closing it. A firm admin can reopen it.</dd></div>
+<div class="term"><dt>Front end</dt><dd>The screens people see in their browser. The code is in web/.</dd></div>
+<div class="term"><dt>Git</dt><dd>The tool that records every change to the code.</dd></div>
+<div class="term"><dt>GitHub</dt><dd>The website that stores the code and its history. Hornburg is at github.com/RuffBudda/hornburg.</dd></div>
+<div class="term"><dt>Hash (of a password)</dt><dd>A scrambled form of a password that cannot be turned back into the password. Hornburg stores only this, made with a method called scrypt.</dd></div>
+<div class="term"><dt>Hono</dt><dd>The software library Hornburg's back end uses to receive requests and send answers.</dd></div>
+<div class="term"><dt>HTTPS (TLS)</dt><dd>The encrypted connection between a browser and a website, shown by the padlock in the address bar.</dd></div>
+<div class="term"><dt>Invite link</dt><dd>A one-time web address, valid for 7 days, that lets a new person choose their password.</dd></div>
+<div class="term"><dt>IP address</dt><dd>The number that identifies where a person connected from. It appears in the watermark and the logbook.</dd></div>
+<div class="term"><dt>ISO 27001</dt><dd>An international standard for how a company manages information security, checked by an outside auditor.</dd></div>
+<div class="term"><dt>Lockout</dt><dd>Blocking sign-in for 15 minutes after five wrong passwords or codes in a row.</dd></div>
+<div class="term"><dt>Migration</dt><dd>A file that creates or changes database tables. Hornburg's are in migrations/.</dd></div>
+<div class="term"><dt>Node.js and npm</dt><dd>Free tools a developer installs to build and test Hornburg on their own computer.</dd></div>
+<div class="term"><dt>PDF</dt><dd>The document format Hornburg accepts. It looks the same on every device.</dd></div>
+<div class="term"><dt>pdf-lib</dt><dd>The software library that cuts PDFs into pages and prints the watermark on them.</dd></div>
+<div class="term"><dt>pdf.js</dt><dd>The software library that shows a PDF page inside the browser.</dd></div>
+<div class="term"><dt>Penetration test</dt><dd>Hiring specialists to try to break in and report what they find.</dd></div>
+<div class="term"><dt>Queue</dt><dd>A waiting line for work to be done shortly. New uploads wait in one to be checked and cut into pages.</dd></div>
+<div class="term"><dt>R2</dt><dd>Cloudflare's file storage service, where the documents are kept. It has no egress charge.</dd></div>
+<div class="term"><dt>React</dt><dd>The software library used to build Hornburg's screens.</dd></div>
+<div class="term"><dt>Redaction</dt><dd>Blacking out part of a document so it cannot be read. Hornburg does not do this.</dd></div>
+<div class="term"><dt>Repository (repo)</dt><dd>The folder of code and its full history, kept on GitHub.</dd></div>
+<div class="term"><dt>Request</dt><dd>One message from a browser to the back end, such as "show me page 4". Cloudflare counts these for billing.</dd></div>
+<div class="term"><dt>Reset link</dt><dd>A one-time web address a firm admin creates so someone can choose a new password. It also clears two-step sign-in.</dd></div>
+<div class="term"><dt>Right</dt><dd>What a team may do with a folder or document: nothing, view, download, or original.</dd></div>
+<div class="term"><dt>Roll back</dt><dd>To return to the previous version of the software, or of a database, after a mistake.</dd></div>
+<div class="term"><dt>RoomDO</dt><dd>The name in the code for the Durable Object that runs one room.</dd></div>
+<div class="term"><dt>Secret</dt><dd>A value, such as the bootstrap token, stored by Cloudflare so that it never appears in the code.</dd></div>
+<div class="term"><dt>Server and serverless</dt><dd>A server is a computer that runs software around the clock. Serverless means Cloudflare runs the software only when a request arrives, so there is no machine to look after.</dd></div>
+<div class="term"><dt>Session</dt><dd>The period during which someone stays signed in. Hornburg ends it after inactivity, and always within a day.</dd></div>
+<div class="term"><dt>SOC 2</dt><dd>A report by an independent auditor on how well a company protects its customers' data.</dd></div>
+<div class="term"><dt>SQL and SQLite</dt><dd>SQL is the language used to ask a database questions. SQLite is the small database engine each room uses.</dd></div>
+<div class="term"><dt>SSO (single sign-on)</dt><dd>Signing in with a company account, such as Microsoft, instead of a separate password. Hornburg does not have it.</dd></div>
+<div class="term"><dt>Static assets</dt><dd>The fixed files that make up the screens, served as they are.</dd></div>
+<div class="term"><dt>Team</dt><dd>A group of outside people who share the same rights, such as one bidder.</dd></div>
+<div class="term"><dt>Two-step sign-in</dt><dd>Signing in with a password and then a six-digit code from a phone app. Also called two-factor authentication, 2FA or TOTP.</dd></div>
+<div class="term"><dt>TypeScript</dt><dd>The programming language Hornburg is written in.</dd></div>
+<div class="term"><dt>Vite</dt><dd>The tool that packages the screens into files a browser can load.</dd></div>
+<div class="term"><dt>Watermark</dt><dd>Text printed faintly across a page. Here it names the reader.</dd></div>
+<div class="term"><dt>Worker</dt><dd>Cloudflare's name for a program that runs on its network only when someone makes a request. Hornburg is one.</dd></div>
+<div class="term"><dt>Workers Paid plan</dt><dd>Cloudflare's $5-a-month plan, which Hornburg needs.</dd></div>
+<div class="term"><dt>wrangler</dt><dd>Cloudflare's command-line tool for creating services and deploying. Its settings file is wrangler.jsonc.</dd></div>
+<div class="term"><dt>Zip</dt><dd>One file that bundles many files together.</dd></div>
+</dl>
 </section>
+
+<div class="closing">
+  <svg class="cover-mark" viewBox="18 16 28 32" aria-hidden="true"><path fill="#79378b" fill-rule="evenodd" d="M18 16h6v6h5v-6h6v6h5v-6h6v32H18z M27 48V38a5 5 0 0 1 10 0v10z"/></svg>
+  <svg class="cover-logo" viewBox="0 0 300 64" role="img" aria-label="Hornburg">
+    <rect width="64" height="64" rx="14" fill="#79378b"/>
+    <path fill="#fff" fill-rule="evenodd" d="M18 16h6v6h5v-6h6v6h5v-6h6v32H18z M27 48V38a5 5 0 0 1 10 0v10z"/>
+    <text x="80" y="32" dy="0.36em" font-size="36" letter-spacing="-1.2"><tspan font-weight="700" fill="#222637">horn</tspan><tspan font-weight="400" fill="#79378b">burg</tspan></text>
+  </svg>
+  <div class="closing-body">
+    <h2>What happens next</h2>
+    <ol>
+      <li>Deploy Hornburg to the firm's own Cloudflare account (section 11).</li>
+      <li>Switch on two-step sign-in and try it on a closed deal with made-up or old documents.</li>
+      <li>Commission an independent security test and fix what it finds.</li>
+      <li>Decide how the documents will be backed up, and rehearse a restore.</li>
+      <li>Only then put a live deal in it.</li>
+    </ol>
+    <dl>
+      <div><dt>Source code</dt><dd>github.com/RuffBudda/hornburg</dd></div>
+      <div><dt>Security review</dt><dd>docs/soc2-readiness.md in the repository</dd></div>
+      <div><dt>Reporting a problem</dt><dd>SECURITY.md in the repository</dd></div>
+      <div><dt>This guide</dt><dd>Pilot version, 28 November 2026</dd></div>
+    </dl>
+  </div>
+</div>
 
 <script>
 // Runs before printing. Measures the laid-out page so that page breaks fall well:
