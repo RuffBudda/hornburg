@@ -493,13 +493,47 @@
 <h2 id="s8">8. What it costs to run</h2>
 <p>Cloudflare charges a flat $5 a month, which already includes a generous allowance of everything except document storage. Storage costs about one and a half cents per gigabyte a month, and there is no charge for people downloading. So for a pilot the bill is $5 plus a few cents of storage.</p>
 
-<div class="sub">
-<h3>Three sizes</h3>
 <figure>
 <svg viewBox="0 0 672 150" width="100%" role="img" aria-label="Where the monthly cost goes at three sizes"><text x="0" y="25" font-size="10" font-weight="700" fill="#222637">Pilot</text><rect x="92.0" y="10" width="429.2" height="22" rx="3" fill="#79378b"/><text x="306.6" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">$5.00</text><rect x="523.2" y="10" width="36.8" height="22" rx="3" fill="#2a78d6"/><text x="572" y="25" font-size="10.5" font-weight="700" fill="#222637">$5.45</text><text x="609" y="25" font-size="9" fill="#5b6171">a month</text><text x="0" y="65" font-size="10" font-weight="700" fill="#222637">Busy firm</text><rect x="92.0" y="50" width="203.2" height="22" rx="3" fill="#79378b"/><text x="193.6" y="65" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">$5.00</text><rect x="297.2" y="50" width="238.1" height="22" rx="3" fill="#2a78d6"/><text x="416.3" y="65" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">$5.85</text><rect x="537.4" y="50" width="18.5" height="22" rx="3" fill="#1baf7a"/><rect x="557.9" y="50" width="2.1" height="22" rx="3" fill="#eda100"/><text x="572" y="65" font-size="10.5" font-weight="700" fill="#222637">$11.45</text><text x="616" y="65" font-size="9" fill="#5b6171">a month</text><text x="0" y="105" font-size="10" font-weight="700" fill="#222637">50 firms</text><rect x="92.0" y="90" width="23.9" height="22" rx="3" fill="#79378b"/><rect x="117.9" y="90" width="307.6" height="22" rx="3" fill="#2a78d6"/><text x="271.7" y="105" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">$59.85</text><rect x="427.5" y="90" width="82.8" height="22" rx="3" fill="#1baf7a"/><text x="468.9" y="105" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222637">$16.40</text><rect x="512.3" y="90" width="47.7" height="22" rx="3" fill="#eda100"/><text x="536.2" y="105" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222637">$9.60</text><text x="572" y="105" font-size="10.5" font-weight="700" fill="#222637">$90.85</text><text x="616" y="105" font-size="9" fill="#5b6171">a month</text><rect x="92" y="134" width="10" height="10" rx="2" fill="#79378b"/><text x="107" y="143" font-size="9.5" fill="#2b2f3d">Flat monthly fee</text><rect x="210.8" y="134" width="10" height="10" rx="2" fill="#2a78d6"/><text x="225.8" y="143" font-size="9.5" fill="#2b2f3d">Document storage</text><rect x="329.6" y="134" width="10" height="10" rx="2" fill="#1baf7a"/><text x="344.6" y="143" font-size="9.5" fill="#2b2f3d">Stamping pages</text><rect x="437.8" y="134" width="10" height="10" rx="2" fill="#eda100"/><text x="452.8" y="143" font-size="9.5" fill="#2b2f3d">Traffic and room activity</text></svg>
 <figcaption>Where the money goes. Each bar is the whole monthly bill at that size, so the bars are not to the same scale: at pilot size nearly all of it is the flat fee, and as documents pile up storage takes over.</figcaption>
 </figure>
 
+<div class="sub">
+<h3>Why the storage is cheap, and why downloads cost nothing</h3>
+<p>Companies that store files online usually charge twice: once to <b>keep</b> a file, and again every time someone <b>takes a copy out</b>. The second charge is called egress. It is like a storage unit that bills you each time you carry a box out of the door, by the weight of the box.</p>
+<p>For a data room, egress is the charge that matters. Documents are uploaded once and then read and downloaded many times by many people. With most providers the downloading costs far more than the storing.</p>
+<p>Cloudflare R2, the vault Hornburg uses, <b>has no egress charge at all</b>. It bills for storage and a tiny fee per request, and nothing for the amount of data people download.</p>
+<table class="keep">
+  <tr><th style="width:23%">Provider</th><th class="n" style="width:17%">To store 1 GB for a month</th><th style="width:30%">To download 1 GB</th><th>Note</th></tr>
+  <tr><td><b>Cloudflare R2</b></td><td class="n">$0.015</td><td>Nothing</td><td>10 GB of storage free each month</td></tr>
+  <tr><td>Amazon S3</td><td class="n">$0.023</td><td>$0.09 per GB</td><td>First 100 GB of downloads a month free</td></tr>
+  <tr><td>Microsoft Azure Blob</td><td class="n">$0.018</td><td>$0.087 per GB</td><td>First 100 GB of downloads a month free</td></tr>
+  <tr><td>Google Cloud Storage</td><td class="n">$0.020</td><td>$0.12 per GB</td><td></td></tr>
+  <tr><td>Backblaze B2</td><td class="n">$0.007</td><td>Free up to 3 times what is stored, then $0.01 per GB</td><td>Cheapest for pure storage</td></tr>
+</table>
+</div>
+
+<div class="sub">
+<h3>An example month</h3>
+<figure>
+<svg viewBox="0 0 672 176" width="100%" role="img" aria-label="Monthly cost of storing 200 GB and serving 1,000 GB of downloads, by provider"><text x="0" y="20" font-size="10" font-weight="700" fill="#222637">Cloudflare R2</text><rect x="130" y="6" width="8.7" height="20" rx="3" fill="#2a78d6"/><text x="148.7" y="20" font-size="10" font-weight="700" fill="#222637">$2.85</text><text x="0" y="50" font-size="10" font-weight="400" fill="#222637">Backblaze B2</text><rect x="130" y="36" width="4.3" height="20" rx="3" fill="#2a78d6"/><rect x="136.3" y="36" width="12.3" height="20" rx="3" fill="#eda100"/><text x="156.5" y="50" font-size="10" font-weight="700" fill="#222637">$5.39</text><text x="0" y="80" font-size="10" font-weight="400" fill="#222637">Microsoft Azure Blob</text><rect x="130" y="66" width="11.0" height="20" rx="3" fill="#2a78d6"/><rect x="143.0" y="66" width="240.0" height="20" rx="3" fill="#eda100"/><text x="391.0" y="80" font-size="10" font-weight="700" fill="#222637">$81.90</text><text x="0" y="110" font-size="10" font-weight="400" fill="#222637">Amazon S3</text><rect x="130" y="96" width="14.1" height="20" rx="3" fill="#2a78d6"/><rect x="146.1" y="96" width="248.2" height="20" rx="3" fill="#eda100"/><text x="402.3" y="110" font-size="10" font-weight="700" fill="#222637">$85.60</text><text x="0" y="140" font-size="10" font-weight="400" fill="#222637">Google Cloud Storage</text><rect x="130" y="126" width="12.3" height="20" rx="3" fill="#2a78d6"/><rect x="144.3" y="126" width="367.7" height="20" rx="3" fill="#eda100"/><text x="520.0" y="140" font-size="10" font-weight="700" fill="#222637">$124.00</text><rect x="130" y="160" width="10" height="10" rx="2" fill="#2a78d6"/><text x="145" y="169" font-size="9.5" fill="#2b2f3d">Storing 200 GB</text><rect x="250" y="160" width="10" height="10" rx="2" fill="#eda100"/><text x="265" y="169" font-size="9.5" fill="#2b2f3d">People downloading 1,000 GB</text></svg>
+<figcaption>An example month for a busy firm: 200 GB kept, and readers pulling 1,000 GB out. Storing is a few dollars everywhere. The difference is almost entirely the download charge.</figcaption>
+</figure>
+</div>
+
+<div class="sub">
+<h3>How Cloudflare can afford that</h3>
+<ul>
+  <li><b>It already owns the roads.</b> Cloudflare's main business is carrying web traffic for millions of sites, over a network it built for that. It pays for the size of the connection, not for each gigabyte, so sending your files over it adds very little cost.</li>
+  <li><b>The others charge well above cost.</b> Moving data costs the large providers little too. Their download fees are widely seen as a way to make leaving expensive: once your files are in, getting them all out again is the costly part.</li>
+  <li><b>It is how Cloudflare wins customers.</b> Dropping the download fee is Cloudflare's main selling point against the larger providers. It earns its money on the $5 plan and on the other services around the storage.</li>
+</ul>
+<p>In Hornburg, a document never goes straight from the vault to the reader. The front desk fetches it, stamps the reader's name on it, and sends it on. Cloudflare charges nothing for the data in either hop. What it does charge for is the front desk's working time to do the stamping, which is the "stamping pages" line in the bill.</p>
+<div class="note"><b>What you give up.</b> R2 is not the cheapest place to simply keep files; Backblaze is about half the price per gigabyte. R2 also has fewer extras than Amazon's storage. And "free downloads" is Cloudflare's current policy, not a law: if it ever changed, this bill would change with it. Figures here are list prices gathered from comparison sites on 28 November 2026 and exclude each provider's small per-request fees.</div>
+</div>
+
+<div class="sub">
+<h3>The three sizes in detail</h3>
 <table class="keep">
   <tr><th style="width:36%"></th><th class="n">Pilot</th><th class="n">Busy firm</th><th class="n">50 firms</th></tr>
   <tr><td>Rooms</td><td class="n">3</td><td class="n">10</td><td class="n">500</td></tr>
