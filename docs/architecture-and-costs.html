@@ -94,6 +94,15 @@
   .cover-title h1 { font-weight: 600; }
   .yes, .part, .no { font-weight: 500; }
   .trow { padding: 5.6pt 0; } h2.plain { margin-bottom: 14pt; }
+
+  /* Page flow. Short blocks stay whole; long ones may run on, but never mid-row,
+     mid-list-item or mid-figure, and a heading always stays with what follows it. */
+  .sub { break-inside: auto; }
+  .sub.keep { break-inside: avoid; }
+  h3, p:has(+ figure), p:has(+ table), p:has(+ ul), p:has(+ ol), p:has(+ pre), .key:has(+ table) { break-after: avoid; }
+  p { orphans: 3; widows: 3; }
+  li { break-inside: avoid; }
+  thead { display: table-header-group; }
 </style>
 </head>
 <body>
@@ -164,7 +173,8 @@
 <div class="sub">
 <h3>Where things stand</h3>
 <table class="keep">
-  <tr><th style="width:30%">Question</th><th>Answer today</th></tr>
+<thead>  <tr><th style="width:30%">Question</th><th>Answer today</th></tr>
+</thead>
   <tr><td>Does it work?</td><td>Yes, on a test computer. 55 automated checks pass and the main journeys were run by hand.</td></tr>
   <tr><td>Is it live?</td><td>No. Putting it on Cloudflare takes about ten minutes and needs the firm's Cloudflare account (section 11).</td></tr>
   <tr><td>Is it safe for real deals?</td><td>Not yet. It needs an independent security test first (section 7).</td></tr>
@@ -191,7 +201,8 @@
 <div class="sub">
 <h3>The three kinds of people</h3>
 <table class="keep">
-  <tr><th style="width:20%">Role</th><th style="width:27%">Who they usually are</th><th>What they can do</th></tr>
+<thead>  <tr><th style="width:20%">Role</th><th style="width:27%">Who they usually are</th><th>What they can do</th></tr>
+</thead>
   <tr><td><b>Firm admin</b></td><td>A partner or the deal team lead at the firm</td><td>Everything, in every room the firm owns: create rooms, add staff, freeze, archive and erase rooms, issue password reset links, read the firm's sign-in log.</td></tr>
   <tr><td><b>Room admin</b></td><td>An associate or adviser running one deal</td><td>Everything inside that one room: upload and organise documents, create teams, add people, set rights, answer questions, run reports. Cannot archive or erase the room.</td></tr>
   <tr><td><b>Team member</b></td><td>Someone at a bidder, bank or law firm</td><td>Only what their team has been given: view pages, download if allowed, ask questions. Cannot see other teams, who else is in the room, or any report.</td></tr>
@@ -230,7 +241,8 @@
 <p>The Ansarada column comes from what Ansarada publishes on its website, help pages and terms, read on 28 November 2026. I did not have a login to their product, so a question mark means I could not find it in public, not that they lack it. Hornburg has 21 of the 31 features listed. Of the ten it lacks, three were left out by decision, five could be built, and two are certificates and testing that the firm would buy.</p>
 <p class="key"><span><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><path d="M3 8.6l3.2 3.2L13 4.6" stroke="#1d6b3a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> has it</span><span><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="No"><path d="M4 4l8 8M12 4l-8 8" stroke="#b3323f" stroke-width="2.1" fill="none" stroke-linecap="round"/></svg> does not have it</span><span><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Not stated"><text x="8" y="12.5" text-anchor="middle" font-size="12" font-weight="600" fill="#6b7183">?</text></svg> not stated publicly</span></p>
 <table>
-  <tr><th style="width:44%">Feature</th><th class="c" style="width:11%">Ansarada</th><th class="c" style="width:11%">Hornburg</th><th>Note</th></tr>
+<thead>  <tr><th style="width:44%">Feature</th><th class="c" style="width:11%">Ansarada</th><th class="c" style="width:11%">Hornburg</th><th>Note</th></tr>
+</thead>
   <tr><th colspan="4">Documents</th></tr>
   <tr><td>Upload many files or whole folders, numbered automatically</td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><path d="M3 8.6l3.2 3.2L13 4.6" stroke="#1d6b3a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><path d="M3 8.6l3.2 3.2L13 4.6" stroke="#1d6b3a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td></td></tr>
   <tr><td>View PDFs in the browser</td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><path d="M3 8.6l3.2 3.2L13 4.6" stroke="#1d6b3a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><path d="M3 8.6l3.2 3.2L13 4.6" stroke="#1d6b3a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td></td></tr>
@@ -320,7 +332,8 @@
 </figure>
 
 <table class="keep">
-  <tr><th style="width:19%">Part</th><th>What it does</th><th style="width:23%">Cloudflare's name for it</th></tr>
+<thead>  <tr><th style="width:19%">Part</th><th>What it does</th><th style="width:23%">Cloudflare's name for it</th></tr>
+</thead>
   <tr><td>Front desk</td><td>Shows the screens, checks each person's sign-in, fetches documents and stamps the reader's name on every page.</td><td>Workers</td></tr>
   <tr><td>Guest list</td><td>The short shared records: the firm, its people, their scrambled passwords, the list of rooms, and the log of sign-ins.</td><td>D1</td></tr>
   <tr><td>Locked room</td><td>One per deal. Holds that deal's folders, who may see what, the questions and answers, and a logbook of everything anyone did.</td><td>Durable Objects</td></tr>
@@ -377,7 +390,8 @@
 </figure>
 <div class="note"><b>The stacked card.</b> Every other box is one thing: one Worker, one database, one file bucket, one queue. RoomDO is different. Cloudflare starts a separate copy for each data room, and each copy holds only that room's records in its own small database. A firm with twelve deals has twelve of them, and they cannot read each other's data. The stack stands for "many copies of this, one per room". A copy that nobody is using goes to sleep and costs nothing until the next visit.</div>
 <table class="keep flow">
-  <tr><th style="width:50%">Opening a page</th><th>Uploading a document</th></tr>
+<thead>  <tr><th style="width:50%">Opening a page</th><th>Uploading a document</th></tr>
+</thead>
   <tr><td><b>1</b>&nbsp; The Worker looks up the session in D1.<br><b>2</b>&nbsp; The room object decides whether this person may see the page, and writes the audit row.<br><b>3</b>&nbsp; The Worker reads the single-page PDF from R2, stamps the reader's details on it and returns it.</td>
   <td><b>A</b>&nbsp; The Worker stores the original in R2, records a new version in the room object and puts a message on the queue.<br><b>B</b>&nbsp; The queue hands the message to the consumer, which checks the PDF, writes one file per page to R2 and tells the room object the result.</td></tr>
 </table>
@@ -428,7 +442,8 @@
 </figure>
 
 <table>
-  <tr><th style="width:27%">Protection</th><th>In plain terms</th></tr>
+<thead>  <tr><th style="width:27%">Protection</th><th>In plain terms</th></tr>
+</thead>
   <tr><td>Passwords</td><td>At least 12 characters, stored scrambled so nobody, including the firm, can read them. Five wrong tries lock the account for 15 minutes.</td></tr>
   <tr><td>Two-step sign-in</td><td>After the password, a six-digit code from an app on the person's phone. Optional per person; a room can make it compulsory for everyone, the firm's own staff included. <b>Switched off for the demo</b>: it is built and tested, and one setting turns it on (see section 11).</td></tr>
   <tr><td>Access end dates</td><td>A person's access can be set to stop on a chosen date, and can be switched off instantly at any time.</td></tr>
@@ -445,7 +460,8 @@
 <p>Taken from Ansarada's public website, help pages and terms on 28 November 2026. I did not have access to the product itself, so features they do not describe publicly are not listed.</p>
 <p class="key"><span><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><path d="M3 8.6l3.2 3.2L13 4.6" stroke="#1d6b3a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> built</span><span><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Partly"><path d="M3.5 8h9" stroke="#b97a00" stroke-width="2.1" fill="none" stroke-linecap="round"/></svg> partly</span><span><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="No"><path d="M4 4l8 8M12 4l-8 8" stroke="#b3323f" stroke-width="2.1" fill="none" stroke-linecap="round"/></svg> not built or not done</span></p>
 <table>
-  <tr><th style="width:41%">Ansarada states</th><th class="c" style="width:13%">Hornburg</th><th>Detail</th></tr>
+<thead>  <tr><th style="width:41%">Ansarada states</th><th class="c" style="width:13%">Hornburg</th><th>Detail</th></tr>
+</thead>
   <tr><td>Watermarks on PDFs</td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><path d="M3 8.6l3.2 3.2L13 4.6" stroke="#1d6b3a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>Name, email, time and internet address on every page and download</td></tr>
   <tr><td>Control over who can view, print and save</td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><path d="M3 8.6l3.2 3.2L13 4.6" stroke="#1d6b3a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>Four levels per team. Printing from the viewer is off; no product can stop a photo of a screen</td></tr>
   <tr><td>Document expiry</td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><path d="M3 8.6l3.2 3.2L13 4.6" stroke="#1d6b3a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>As an access end date per person</td></tr>
@@ -465,7 +481,8 @@
 <h3>The SOC 2 check</h3>
 <p>SOC 2 is a report that an independent audit firm writes about a company: its people, its written rules and months of evidence that the rules are followed, as well as its software. So software cannot be "SOC 2 compliant" by itself, and <b>Hornburg is not certified</b>. I checked the product against the SOC 2 criteria to see how far it gets the firm.</p>
 <table>
-  <tr><th style="width:27%">Area an auditor checks</th><th style="width:19%">Where it stands</th><th>Detail</th></tr>
+<thead>  <tr><th style="width:27%">Area an auditor checks</th><th style="width:19%">Where it stands</th><th>Detail</th></tr>
+</thead>
   <tr><td>Who can get in, and to what</td><td class="yes"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><path d="M3 8.6l3.2 3.2L13 4.6" stroke="#1d6b3a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Covered</td><td>Sign-in, two-step codes (once switched on), rights per team, instant removal, end dates</td></tr>
   <tr><td>Encryption and data centres</td><td class="yes"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><path d="M3 8.6l3.2 3.2L13 4.6" stroke="#1d6b3a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Covered</td><td>By Cloudflare, which holds its own SOC 2 and ISO 27001 reports</td></tr>
   <tr><td>Keeping deals separate</td><td class="yes"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><path d="M3 8.6l3.2 3.2L13 4.6" stroke="#1d6b3a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Covered</td><td>One locked room per deal; automated tests prove one firm cannot reach another's</td></tr>
@@ -497,7 +514,8 @@
 <p>For a data room, egress is the charge that matters. Documents are uploaded once and then read and downloaded many times by many people. With most providers the downloading costs far more than the storing.</p>
 <p>Cloudflare R2, the vault Hornburg uses, <b>has no egress charge at all</b>. It bills for storage and a tiny fee per request, and nothing for the amount of data people download.</p>
 <table class="keep">
-  <tr><th style="width:23%">Provider</th><th class="n" style="width:17%">To store 1 GB for a month</th><th style="width:30%">To download 1 GB</th><th>Note</th></tr>
+<thead>  <tr><th style="width:23%">Provider</th><th class="n" style="width:17%">To store 1 GB for a month</th><th style="width:30%">To download 1 GB</th><th>Note</th></tr>
+</thead>
   <tr><td><b>Cloudflare R2</b></td><td class="n">$0.015</td><td>Nothing</td><td>10 GB of storage free each month</td></tr>
   <tr><td>Amazon S3</td><td class="n">$0.023</td><td>$0.09 per GB</td><td>First 100 GB of downloads a month free</td></tr>
   <tr><td>Microsoft Azure Blob</td><td class="n">$0.018</td><td>$0.087 per GB</td><td>First 100 GB of downloads a month free</td></tr>
@@ -526,7 +544,8 @@
 <div class="sub">
 <h3>The three sizes in detail</h3>
 <table class="keep">
-  <tr><th style="width:36%"></th><th class="n">Pilot</th><th class="n">Busy firm</th><th class="n">50 firms</th></tr>
+<thead>  <tr><th style="width:36%"></th><th class="n">Pilot</th><th class="n">Busy firm</th><th class="n">50 firms</th></tr>
+</thead>
   <tr><td>Rooms</td><td class="n">3</td><td class="n">10</td><td class="n">500</td></tr>
   <tr><td>People</td><td class="n">50</td><td class="n">300</td><td class="n">10,000</td></tr>
   <tr><td>PDFs uploaded in total</td><td class="n">20 GB</td><td class="n">200 GB</td><td class="n">2 TB</td></tr>
@@ -554,7 +573,8 @@
 <h3>Cloudflare's price list</h3>
 <p>For anyone who wants to check the arithmetic. "CPU time" is how long Cloudflare's computers spend working, which here is mostly the stamping of pages.</p>
 <table class="keep">
-  <tr><th style="width:26%">Service</th><th style="width:36%">Included each month</th><th>Price beyond that</th></tr>
+<thead>  <tr><th style="width:26%">Service</th><th style="width:36%">Included each month</th><th>Price beyond that</th></tr>
+</thead>
   <tr><td>Front desk (Workers)</td><td>10 million requests, 30 million CPU milliseconds</td><td>$5 flat, then $0.30 per million requests and $0.02 per million CPU ms</td></tr>
   <tr><td>Vault (R2)</td><td>10 GB, 1 million writes, 10 million reads</td><td>$0.015 per GB, $4.50 per million writes, $0.36 per million reads. No charge for downloads</td></tr>
   <tr><td>Guest list (D1)</td><td>25 billion rows read, 50 million rows written, 5 GB</td><td>$0.001 per million rows read, $1 per million written, $0.75 per GB</td></tr>
@@ -565,7 +585,8 @@
 <div class="sub">
 <h3>Compared with renting a server</h3>
 <table class="keep">
-  <tr><th style="width:42%">Option</th><th class="n" style="width:20%">Lowest monthly cost</th><th>Trade-off</th></tr>
+<thead>  <tr><th style="width:42%">Option</th><th class="n" style="width:20%">Lowest monthly cost</th><th>Trade-off</th></tr>
+</thead>
   <tr><td>Cloudflare only (this build)</td><td class="n">about $5</td><td>No machine to look after. Grows without changes.</td></tr>
   <tr><td>DigitalOcean server + Spaces storage</td><td class="n">about $11</td><td>You maintain the server and database yourself. Downloads beyond an allowance are charged.</td></tr>
   <tr><td>DigitalOcean server + managed Postgres + R2</td><td class="n">about $21</td><td>The database is looked after, but the server is still yours to secure and scale.</td></tr>
@@ -582,7 +603,8 @@
 <h3>What Ansarada charges</h3>
 <p>Ansarada prices by how much is stored, with unlimited users. These are the rates reported from Ansarada's own pricing guide, in US dollars a month. Some sources say Ansarada now quotes per deal instead of publishing rates, so treat these as indicative and ask Ansarada for a current quote.</p>
 <table class="keep">
-  <tr><th style="width:34%">Room size</th><th class="n">Paid month by month</th><th class="n">On a 12-month term</th></tr>
+<thead>  <tr><th style="width:34%">Room size</th><th class="n">Paid month by month</th><th class="n">On a 12-month term</th></tr>
+</thead>
   <tr><td>50 MB</td><td class="n">$99</td><td class="n">$69</td></tr>
   <tr><td>250 MB</td><td class="n">$479</td><td class="n">$244</td></tr>
   <tr><td>1 GB</td><td class="n">$1,479</td><td class="n">$699</td></tr>
@@ -601,7 +623,8 @@
 <figcaption>Revenue grew each year, and each year ended in a loss. The striped FY2024 bar comes from a financial data website, not from the annual report, so it is less certain.</figcaption>
 </figure>
 <table class="keep">
-  <tr><th style="width:34%">Fact</th><th>Figure</th></tr>
+<thead>  <tr><th style="width:34%">Fact</th><th>Figure</th></tr>
+</thead>
   <tr><td>Revenue, year to June 2023</td><td>A$51.8 million, up about 7% from A$48.3 million</td></tr>
   <tr><td>Net result, year to June 2023</td><td>A loss of A$5.1 million (a loss of A$8.6 million the year before)</td></tr>
   <tr><td>Where revenue came from</td><td>About 80% from deal data rooms</td></tr>
@@ -614,7 +637,8 @@
 <h3>Where the money goes</h3>
 <p>A company that takes in A$52 million and still loses A$5 million is spending nearly all of it. For a business like this the spending is on people, not computers. This list is my reading of how data room companies work, not a breakdown from Ansarada's accounts.</p>
 <table class="keep">
-  <tr><th style="width:27%">Cost</th><th>What it pays for</th></tr>
+<thead>  <tr><th style="width:27%">Cost</th><th>What it pays for</th></tr>
+</thead>
   <tr><td>Sales and marketing</td><td>Data rooms are sold deal by deal to bankers and lawyers, which takes a large team. This is usually the biggest cost.</td></tr>
   <tr><td>Support at all hours</td><td>Staff who answer the phone at 2 a.m. during a live deal, and who will set up the room and load the documents.</td></tr>
   <tr><td>Certificates and testing</td><td>ISO 27001 and SOC 2 audits, security testing twice a year, lawyers and insurance.</td></tr>
@@ -625,7 +649,8 @@
 <div class="sub">
 <h3>What Hornburg's figure leaves out</h3>
 <table class="keep">
-  <tr><th style="width:34%">Included in Ansarada's price</th><th>With Hornburg</th></tr>
+<thead>  <tr><th style="width:34%">Included in Ansarada's price</th><th>With Hornburg</th></tr>
+</thead>
   <tr><td>Hosting</td><td>About $5.50 a month at pilot size</td></tr>
   <tr><td>Someone to run it</td><td>The firm's own time, or a contractor</td></tr>
   <tr><td>Support during a live deal</td><td>None, unless the firm arranges it</td></tr>
@@ -667,7 +692,8 @@
 <h3>Where each feature lives</h3>
 <p>For each feature: the file that enforces it on Cloudflare, and the screen that shows it. A developer asked to change something starts in the file named here.</p>
 <table>
-  <tr><th style="width:27%">Feature</th><th style="width:38%">Rule enforced in</th><th>Screen</th></tr>
+<thead>  <tr><th style="width:27%">Feature</th><th style="width:38%">Rule enforced in</th><th>Screen</th></tr>
+</thead>
   <tr><th colspan="3">Getting in</th></tr>
   <tr><td>Sign-in, password rules, lockout</td><td><code>src/auth/routes.ts, password.ts</code></td><td><code>web/src/main.tsx</code></td></tr>
   <tr><td>Staying signed in, automatic sign-out</td><td><code>src/auth/core.ts</code></td><td>none, it happens behind the scenes</td></tr>
@@ -780,7 +806,8 @@ npm test             <span class="c"># 55 automated checks</span></pre>
 <section>
 <h2 id="s13">13. Words used in this guide</h2>
 <table>
-  <tr><th style="width:27%">Word</th><th>What it means here</th></tr>
+<thead>  <tr><th style="width:27%">Word</th><th>What it means here</th></tr>
+</thead>
   <tr><td><b>Archive</b></td><td>To close a room for good. People outside the firm lose access; the firm can still read it.</td></tr>
   <tr><td><b>Audit trail (logbook)</b></td><td>A list of everything anyone did in a room, with time and internet address. It cannot be edited from inside Hornburg.</td></tr>
   <tr><td><b>Back end</b></td><td>The part of the software that runs on Cloudflare and enforces the rules.</td></tr>
@@ -803,5 +830,20 @@ npm test             <span class="c"># 55 automated checks</span></pre>
 </table>
 </section>
 
+<script>
+// Runs before printing. Measures the laid-out page so that page breaks fall well:
+// a short block is kept on one page, and a section that would leave only a few
+// lines on its last page is set slightly smaller so that it ends on the page before.
+(() => {
+  const mm = 96 / 25.4, page = 260 * mm;
+  document.body.style.width = '176mm';
+  for (const sub of document.querySelectorAll('.sub')) if (sub.offsetHeight < 115 * mm) sub.classList.add('keep');
+  for (const section of document.querySelectorAll('section')) {
+    const height = section.offsetHeight, rest = height % page;
+    if (height > page && rest < 0.3 * page && (height - rest) / height >= 0.86) section.style.zoom = Math.max(0.9, ((height - rest) / height) * 0.99);
+  }
+  document.body.style.width = '';
+})();
+</script>
 </body>
 </html>
