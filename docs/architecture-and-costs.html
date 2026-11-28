@@ -53,44 +53,119 @@
   .card b { display: block; font-size: 17pt; color: var(--accent); letter-spacing: -.02em; line-height: 1.2; }
   .card span { font-size: 8.8pt; color: var(--muted); }
   .card strong { display: block; font-size: 9.6pt; color: var(--ink); margin-bottom: 2pt; }
-  .toc { columns: 2; font-size: 9.4pt; color: var(--muted); margin: 6pt 0 0; padding-left: 15pt; }
+  .sub { break-inside: avoid; }
+  .sub.pb { break-before: page; } .sub.pb > h3 { margin-top: 0; }
+  .qa { break-inside: avoid; margin: 0 0 9pt; padding-left: 10pt; border-left: 2pt solid var(--line); } .qa b { color: var(--ink); } .qa p { margin: 2pt 0 0; }
+  .cover { height: 256mm; display: flex; flex-direction: column; break-after: page; }
+  .cover-mid { margin-top: 62mm; border-left: 4pt solid var(--accent); padding-left: 16pt; }
+  .cover h1 { font-size: 31pt; margin: 6pt 0 12pt; max-width: 150mm; }
+  .cover .lead { font-size: 12.5pt; max-width: 140mm; }
+  .kicker { font-size: 9pt; font-weight: 700; letter-spacing: .14em; color: var(--accent); }
+  .cover-facts { display: flex; gap: 10pt; margin-top: 22mm; }
+  .cover-facts div { flex: 1; background: var(--tint); border-radius: 6pt; padding: 11pt 13pt; }
+  .cover-facts b { display: block; font-size: 17pt; color: var(--accent); letter-spacing: -.02em; }
+  .cover-facts span { font-size: 9.2pt; color: var(--muted); }
+  .cover-foot { margin-top: auto; display: flex; gap: 10pt; border-top: 1pt solid var(--line); padding-top: 10pt; font-size: 8.8pt; color: var(--muted); }
+  .cover-foot div { flex: 1; } .cover-foot b { color: var(--ink); font-size: 9.6pt; }
+  .contents { break-after: page; }
+  h2.plain { font-size: 20pt; margin-bottom: 14pt; }
+  .trow { display: flex; align-items: baseline; gap: 8pt; padding: 6.6pt 0; border-bottom: 1pt solid var(--line); color: var(--text); }
+  .tn { flex: 0 0 18pt; font-weight: 700; color: var(--accent); font-size: 11pt; }
+  .tt b { color: var(--ink); font-size: 10.8pt; } .tt i { font-style: normal; color: var(--muted); font-size: 9.2pt; margin-left: 8pt; }
+  .dots { flex: 1; border-bottom: 1pt dotted #b9bdca; transform: translateY(-3pt); }
+  .pg { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
 
-<svg width="185" viewBox="0 0 300 64" role="img" aria-label="Hornburg">
-  <rect width="64" height="64" rx="14" fill="#79378b"/>
-  <path fill="#fff" fill-rule="evenodd" d="M18 16h6v6h5v-6h6v6h5v-6h6v32H18z M27 48V38a5 5 0 0 1 10 0v10z"/>
-  <text x="80" y="32" dy="0.36em" font-size="36" letter-spacing="-1.2"><tspan font-weight="700" fill="#222637">horn</tspan><tspan font-weight="400" fill="#79378b">burg</tspan></text>
-</svg>
+<div class="cover">
+  <svg width="300" viewBox="0 0 300 64" role="img" aria-label="Hornburg">
+    <rect width="64" height="64" rx="14" fill="#79378b"/>
+    <path fill="#fff" fill-rule="evenodd" d="M18 16h6v6h5v-6h6v6h5v-6h6v32H18z M27 48V38a5 5 0 0 1 10 0v10z"/>
+    <text x="80" y="32" dy="0.36em" font-size="36" letter-spacing="-1.2"><tspan font-weight="700" fill="#222637">horn</tspan><tspan font-weight="400" fill="#79378b">burg</tspan></text>
+  </svg>
+  <div class="cover-mid">
+    <div class="kicker">A PLAIN-LANGUAGE GUIDE</div>
+    <h1>How it is built, how it is secured, and what it costs to run</h1>
+    <p class="lead">A secure online room for sharing confidential deal documents, running entirely on Cloudflare, where every page is stamped with the name of the person reading it.</p>
+  </div>
+  <div class="cover-facts">
+    <div><b>About $5.50</b><span>a month to run a pilot</span></div>
+    <div><b>21 of 31</b><span>Ansarada features covered</span></div>
+    <div><b>No servers</b><span>to rent, patch or back up</span></div>
+  </div>
+  <div class="cover-foot">
+    <div>Pilot version<br><b>28 November 2026</b></div>
+    <div>Source code<br><a href="https://github.com/RuffBudda/hornburg"><b>github.com/RuffBudda/hornburg</b></a></div>
+    <div>Status<br><b>Not yet deployed or security-tested</b></div>
+  </div>
+</div>
 
-<h1>How it is built, how it is secured, and what it costs to run</h1>
+<div class="contents">
+  <h2 class="plain">Contents</h2>
+<a class="trow" href="#s1"><span class="tn">1</span><span class="tt"><b>At a glance</b><i>What Hornburg is, in one page</i></span><span class="dots"></span><span class="pg" data-for="1">0</span></a>
+<a class="trow" href="#s2"><span class="tn">2</span><span class="tt"><b>What it looks like</b><i>Pictures of the working product</i></span><span class="dots"></span><span class="pg" data-for="2">0</span></a>
+<a class="trow" href="#s3"><span class="tn">3</span><span class="tt"><b>A deal from start to finish</b><i>Who does what, step by step</i></span><span class="dots"></span><span class="pg" data-for="3">0</span></a>
+<a class="trow" href="#s4"><span class="tn">4</span><span class="tt"><b>Ansarada and Hornburg side by side</b><i>Feature by feature</i></span><span class="dots"></span><span class="pg" data-for="4">0</span></a>
+<a class="trow" href="#s5"><span class="tn">5</span><span class="tt"><b>How it is put together</b><i>The parts, in plain and in technical terms</i></span><span class="dots"></span><span class="pg" data-for="5">0</span></a>
+<a class="trow" href="#s6"><span class="tn">6</span><span class="tt"><b>How the watermark works</b><i>And who can see what</i></span><span class="dots"></span><span class="pg" data-for="6">0</span></a>
+<a class="trow" href="#s7"><span class="tn">7</span><span class="tt"><b>Security, and the SOC 2 check</b><i>What protects the documents, and what is missing</i></span><span class="dots"></span><span class="pg" data-for="7">0</span></a>
+<a class="trow" href="#s8"><span class="tn">8</span><span class="tt"><b>What it costs to run</b><i>Three sizes, and the price list behind them</i></span><span class="dots"></span><span class="pg" data-for="8">0</span></a>
+<a class="trow" href="#s9"><span class="tn">9</span><span class="tt"><b>Why Ansarada costs so much more</b><i>Its prices, its finances, and what the money buys</i></span><span class="dots"></span><span class="pg" data-for="9">0</span></a>
+<a class="trow" href="#s10"><span class="tn">10</span><span class="tt"><b>The code, and where each feature lives</b><i>A map for whoever maintains it</i></span><span class="dots"></span><span class="pg" data-for="10">0</span></a>
+<a class="trow" href="#s11"><span class="tn">11</span><span class="tt"><b>Deploy it yourself</b><i>Six steps, about ten minutes</i></span><span class="dots"></span><span class="pg" data-for="11">0</span></a>
+<a class="trow" href="#s12"><span class="tn">12</span><span class="tt"><b>Questions people ask</b><i>Short answers</i></span><span class="dots"></span><span class="pg" data-for="12">0</span></a>
+<a class="trow" href="#s13"><span class="tn">13</span><span class="tt"><b>Words used in this guide</b><i>A glossary</i></span><span class="dots"></span><span class="pg" data-for="13">0</span></a>
+  <p class="meta" style="margin-top:14pt">Written for readers who are not technical. Sections 5, 10 and 11 go further for the person who will look after the system; each starts with a plain explanation. Unfamiliar words are explained in section 13.</p>
+</div>
+
+<section>
+<h2 id="s1">1. At a glance</h2>
 <p class="lead">Hornburg is a secure online room where a firm shares confidential deal documents with buyers, lenders and advisers. Every page a person opens is stamped with their own name, so a leaked copy points back to whoever leaked it.</p>
-
-<div class="note" style="margin-top:10pt"><b>Why "Hornburg"?</b> A burg is a walled stronghold, where valuables were kept and only trusted people were let through the gate. The Hornburg is the stone fortress at Helm's Deep in Tolkien's <i>The Lord of the Rings</i>, said never to have fallen while it was defended. That is the job this product does for deal documents. The logo is its tower, with one guarded door.</div>
-
-<a class="repo" href="https://github.com/RuffBudda/hornburg"><span>Source code</span>github.com/RuffBudda/hornburg</a>
-<p class="meta">Pilot version, 28 November 2026. It handles PDF files, people sign in with a password, it sends no email and has no AI features.</p>
-
+<div class="note"><b>Why "Hornburg"?</b> A burg is a walled stronghold, where valuables were kept and only trusted people were let through the gate. The Hornburg is the stone fortress at Helm's Deep in Tolkien's <i>The Lord of the Rings</i>, said never to have fallen while it was defended. That is the job this product does for deal documents. The logo is its tower, with one guarded door.</div>
+<div class="sub">
+<h3>What it does</h3>
+<ul>
+  <li><b>Holds deal documents</b> in numbered folders, the way a deal index is normally laid out.</li>
+  <li><b>Lets the firm decide who sees what.</b> Each bidder, bank or adviser is a team, and each team is given rights folder by folder.</li>
+  <li><b>Stamps every page</b> with the reader's name, email, the time and their internet address.</li>
+  <li><b>Runs the question-and-answer process</b> between bidders and the firm.</li>
+  <li><b>Keeps a record of everything:</b> who looked at what, when, and from where.</li>
+</ul>
+</div>
+<div class="sub">
+<h3>What it does not do yet</h3>
+<ul>
+  <li>It accepts PDF files only. No Word, Excel or images.</li>
+  <li>It sends no email. Invitations are links the firm passes on by hand.</li>
+  <li>It has no AI features, by choice.</li>
+  <li>It has not been deployed for real use or tested by independent security specialists.</li>
+</ul>
+</div>
+<div class="sub">
+<h3>What it costs to run</h3>
 <div class="cards">
   <div class="card"><strong>Pilot</strong><b>about $5.50</b><span>a month. One firm, 3 rooms, 20 GB of documents.</span></div>
   <div class="card"><strong>Busy firm</strong><b>about $12</b><span>a month. 10 rooms, 200 GB of documents.</span></div>
   <div class="card"><strong>50 firms</strong><b>about $90</b><span>a month. 500 rooms, 2 TB of documents.</span></div>
 </div>
-<p class="meta">Estimated running cost in US dollars, paid to Cloudflare, the company whose network it runs on. Details are in section 6.</p>
+<p class="meta">Estimated running cost in US dollars, paid to Cloudflare, the company whose network it runs on. Details are in section 8.</p>
+</div>
+<div class="sub">
+<h3>Where things stand</h3>
+<table class="keep">
+  <tr><th style="width:30%">Question</th><th>Answer today</th></tr>
+  <tr><td>Does it work?</td><td>Yes, on a test computer. 55 automated checks pass and the main journeys were run by hand.</td></tr>
+  <tr><td>Is it live?</td><td>No. Putting it on Cloudflare takes about ten minutes and needs the firm's Cloudflare account (section 11).</td></tr>
+  <tr><td>Is it safe for real deals?</td><td>Not yet. It needs an independent security test first (section 7).</td></tr>
+  <tr><td>Is it certified?</td><td>No. SOC 2 and ISO 27001 are audits of a company, and that work has not started (section 7).</td></tr>
+</table>
+</div>
 
-<ol class="toc">
-  <li>What it looks like</li>
-  <li>Ansarada and Hornburg side by side</li>
-  <li>How it is put together</li>
-  <li>How the watermark works</li>
-  <li>Security, and the SOC 2 check</li>
-  <li>What it costs to run</li>
-  <li>Deploy it yourself</li>
-</ol>
+</section>
 
-<section class="new-page">
-<h2>1. What it looks like</h2>
+<section>
+<h2 id="s2">2. What it looks like</h2>
 <p>These are pictures of the working product, taken on a test copy with made-up names and documents.</p>
 <figure><img src="screenshots/documents.png" alt="Documents screen" style="height:60mm"><figcaption>The documents screen. Folders on the left, a numbered index on the right, the way deal teams expect.</figcaption></figure>
 <figure><img src="screenshots/viewer.png" alt="A watermarked page" style="height:86mm"><figcaption>A page as an outside reader sees it. Their name, email, the time and their internet address are printed across it.</figcaption></figure>
@@ -100,8 +175,53 @@
 </div>
 </section>
 
-<section class="new-page">
-<h2>2. Ansarada and Hornburg side by side</h2>
+<section>
+<h2 id="s3">3. A deal from start to finish</h2>
+<p>This is how a firm would use Hornburg on one deal, from the first upload to closing the room.</p>
+<figure>
+<svg viewBox="0 0 672 90" width="100%" role="img" aria-label="Six stages of a deal">
+<defs><marker id="j" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#3d4254" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="4" y="14" width="98" height="70" rx="6" fill="#fff" stroke="#cfd3dd"/><circle cx="16" cy="14" r="9" fill="#79378b" stroke="#fff" stroke-width="1.5"/><text x="16" y="17.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">1</text><text x="53" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#222637">Set up</text><text x="53" y="50" text-anchor="middle" font-size="8.5" fill="#5b6171">Create the room,</text><text x="53" y="61" text-anchor="middle" font-size="8.5" fill="#5b6171">folders and the</text><text x="53" y="72" text-anchor="middle" font-size="8.5" fill="#5b6171">watermark wording</text><path d="M104 49H114" stroke="#3d4254" stroke-width="1.3" marker-end="url(#j)"/><rect x="116" y="14" width="98" height="70" rx="6" fill="#fff" stroke="#cfd3dd"/><circle cx="128" cy="14" r="9" fill="#79378b" stroke="#fff" stroke-width="1.5"/><text x="128" y="17.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">2</text><text x="165" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#222637">Fill</text><text x="165" y="50" text-anchor="middle" font-size="8.5" fill="#5b6171">Upload PDFs; they</text><text x="165" y="61" text-anchor="middle" font-size="8.5" fill="#5b6171">are checked and</text><text x="165" y="72" text-anchor="middle" font-size="8.5" fill="#5b6171">numbered</text><path d="M216 49H226" stroke="#3d4254" stroke-width="1.3" marker-end="url(#j)"/><rect x="228" y="14" width="98" height="70" rx="6" fill="#fff" stroke="#cfd3dd"/><circle cx="240" cy="14" r="9" fill="#79378b" stroke="#fff" stroke-width="1.5"/><text x="240" y="17.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">3</text><text x="277" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#222637">Invite</text><text x="277" y="50" text-anchor="middle" font-size="8.5" fill="#5b6171">Create teams, add</text><text x="277" y="61" text-anchor="middle" font-size="8.5" fill="#5b6171">people, hand out</text><text x="277" y="72" text-anchor="middle" font-size="8.5" fill="#5b6171">invite links</text><path d="M328 49H338" stroke="#3d4254" stroke-width="1.3" marker-end="url(#j)"/><rect x="340" y="14" width="98" height="70" rx="6" fill="#fff" stroke="#cfd3dd"/><circle cx="352" cy="14" r="9" fill="#79378b" stroke="#fff" stroke-width="1.5"/><text x="352" y="17.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">4</text><text x="389" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#222637">Open</text><text x="389" y="50" text-anchor="middle" font-size="8.5" fill="#5b6171">Give each team</text><text x="389" y="61" text-anchor="middle" font-size="8.5" fill="#5b6171">rights, folder by</text><text x="389" y="72" text-anchor="middle" font-size="8.5" fill="#5b6171">folder</text><path d="M440 49H450" stroke="#3d4254" stroke-width="1.3" marker-end="url(#j)"/><rect x="452" y="14" width="98" height="70" rx="6" fill="#fff" stroke="#cfd3dd"/><circle cx="464" cy="14" r="9" fill="#79378b" stroke="#fff" stroke-width="1.5"/><text x="464" y="17.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">5</text><text x="501" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#222637">Run</text><text x="501" y="50" text-anchor="middle" font-size="8.5" fill="#5b6171">Bidders read and</text><text x="501" y="61" text-anchor="middle" font-size="8.5" fill="#5b6171">ask; the firm</text><text x="501" y="72" text-anchor="middle" font-size="8.5" fill="#5b6171">answers</text><path d="M552 49H562" stroke="#3d4254" stroke-width="1.3" marker-end="url(#j)"/><rect x="564" y="14" width="98" height="70" rx="6" fill="#fff" stroke="#cfd3dd"/><circle cx="576" cy="14" r="9" fill="#79378b" stroke="#fff" stroke-width="1.5"/><text x="576" y="17.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">6</text><text x="613" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#222637">Close</text><text x="613" y="50" text-anchor="middle" font-size="8.5" fill="#5b6171">Archive, download a</text><text x="613" y="61" text-anchor="middle" font-size="8.5" fill="#5b6171">full copy, then</text><text x="613" y="72" text-anchor="middle" font-size="8.5" fill="#5b6171">erase</text></svg>
+</figure>
+<div class="sub">
+<h3>The three kinds of people</h3>
+<table class="keep">
+  <tr><th style="width:20%">Role</th><th style="width:27%">Who they usually are</th><th>What they can do</th></tr>
+  <tr><td><b>Firm admin</b></td><td>A partner or the deal team lead at the firm</td><td>Everything, in every room the firm owns: create rooms, add staff, freeze, archive and erase rooms, issue password reset links, read the firm's sign-in log.</td></tr>
+  <tr><td><b>Room admin</b></td><td>An associate or adviser running one deal</td><td>Everything inside that one room: upload and organise documents, create teams, add people, set rights, answer questions, run reports. Cannot archive or erase the room.</td></tr>
+  <tr><td><b>Team member</b></td><td>Someone at a bidder, bank or law firm</td><td>Only what their team has been given: view pages, download if allowed, ask questions. Cannot see other teams, who else is in the room, or any report.</td></tr>
+</table>
+</div>
+<div class="sub">
+<h3>What the firm does</h3>
+<ol>
+  <li><b>Create the room.</b> Give it the deal's code name. The firm admin is its first administrator.</li>
+  <li><b>Upload the documents.</b> Drop in PDFs or whole folders. Each file is checked, cut into pages and given an index number such as 2.1. This takes a few seconds per file.</li>
+  <li><b>Create a team for each outside party,</b> for example "Bidder A". Optionally add terms they must accept before entering.</li>
+  <li><b>Add people to each team.</b> Hornburg shows a one-time invite link for each person. The firm sends it to them however it likes, since Hornburg sends no email.</li>
+  <li><b>Decide what each team sees.</b> For any folder or document choose nothing, view, download or original. Use "View as" to check the room through a team's eyes before they arrive.</li>
+  <li><b>Answer questions.</b> Bidders' questions arrive in the Q&amp;A tab. Assign one to a colleague, draft the answer, approve it, and send it to the asking team or to every team.</li>
+  <li><b>Watch what happens.</b> Reports show who opened which document and when. The logbook records every action.</li>
+  <li><b>Close the deal.</b> Freeze the room to pause access, or archive it to end access for good. Download the room archive for the firm's records, then erase the room.</li>
+</ol>
+</div>
+<div class="sub">
+<h3>What an outside reader experiences</h3>
+<ol>
+  <li>They receive a link from the firm and choose a password of at least 12 characters.</li>
+  <li>If the room has terms, they read and accept them once.</li>
+  <li>They see only the folders and documents their team has been given, with index numbers.</li>
+  <li>They open a document and read it in the browser. Every page carries their name, email, the time and their internet address.</li>
+  <li>If their team may download, they can save a stamped copy, or a whole folder at once.</li>
+  <li>They can ask the firm a question and see the answer when it is released.</li>
+  <li>They are signed out automatically after a period of inactivity.</li>
+</ol>
+</div>
+
+</section>
+
+<section>
+<h2 id="s4">4. Ansarada and Hornburg side by side</h2>
 <p>The Ansarada column comes from what Ansarada publishes on its website, help pages and terms, read on 28 November 2026. I did not have a login to their product, so a question mark means I could not find it in public, not that they lack it. Hornburg has 21 of the 31 features listed.</p>
 <figure>
 <svg viewBox="0 0 660 40" width="100%" role="img" aria-label="21 of 31 features built"><rect x="0" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="20" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="40" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="60" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="80" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="100" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="120" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="140" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="160" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="180" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="200" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="220" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="240" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="260" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="280" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="300" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="320" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="340" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="360" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="380" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="400" y="0" width="17" height="17" rx="3" fill="#1d6b3a"/><rect x="428" y="0" width="17" height="17" rx="3" fill="#79378b"/><rect x="448" y="0" width="17" height="17" rx="3" fill="#79378b"/><rect x="468" y="0" width="17" height="17" rx="3" fill="#79378b"/><rect x="496" y="0" width="17" height="17" rx="3" fill="#b97a00"/><rect x="516" y="0" width="17" height="17" rx="3" fill="#b97a00"/><rect x="536" y="0" width="17" height="17" rx="3" fill="#b97a00"/><rect x="556" y="0" width="17" height="17" rx="3" fill="#b97a00"/><rect x="576" y="0" width="17" height="17" rx="3" fill="#b97a00"/><rect x="604" y="0" width="17" height="17" rx="3" fill="#8a90a2"/><rect x="624" y="0" width="17" height="17" rx="3" fill="#8a90a2"/><rect x="0" y="27" width="10" height="10" rx="2" fill="#1d6b3a"/><text x="15" y="36" font-size="9.5" fill="#2b2f3d"><tspan font-weight="700">21</tspan> built</text><rect x="82.0" y="27" width="10" height="10" rx="2" fill="#79378b"/><text x="97.0" y="36" font-size="9.5" fill="#2b2f3d"><tspan font-weight="700">3</tspan> left out by decision</text><rect x="242.0" y="27" width="10" height="10" rx="2" fill="#b97a00"/><text x="257.0" y="36" font-size="9.5" fill="#2b2f3d"><tspan font-weight="700">5</tspan> could be built next</text><rect x="396.8" y="27" width="10" height="10" rx="2" fill="#8a90a2"/><text x="411.8" y="36" font-size="9.5" fill="#2b2f3d"><tspan font-weight="700">2</tspan> for the firm to buy</text></svg>
@@ -145,15 +265,15 @@
   <tr><td>Permanently erase a closed room</td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Not stated"><circle cx="8" cy="8" r="7.3" fill="#fff" stroke="#9aa0b0" stroke-width="1.4"/><text x="8" y="11.6" text-anchor="middle" font-size="10" font-weight="700" fill="#6b7183">?</text></svg></td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><circle cx="8" cy="8" r="8" fill="#1d6b3a"/><path d="M4.4 8.4l2.4 2.4 4.8-5.3" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>Firm admin only, after typing the room name</td></tr>
   <tr><th colspan="4">Other</th></tr>
   <tr><td>AI features (scoring bidders, AI redaction, summaries)</td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><circle cx="8" cy="8" r="8" fill="#1d6b3a"/><path d="M4.4 8.4l2.4 2.4 4.8-5.3" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="No"><circle cx="8" cy="8" r="8" fill="#b3323f"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></td><td>Left out on purpose</td></tr>
-  <tr><td>ISO 27001 and SOC 2 certificates</td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><circle cx="8" cy="8" r="8" fill="#1d6b3a"/><path d="M4.4 8.4l2.4 2.4 4.8-5.3" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="No"><circle cx="8" cy="8" r="8" fill="#b3323f"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></td><td>See section 5</td></tr>
+  <tr><td>ISO 27001 and SOC 2 certificates</td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><circle cx="8" cy="8" r="8" fill="#1d6b3a"/><path d="M4.4 8.4l2.4 2.4 4.8-5.3" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="No"><circle cx="8" cy="8" r="8" fill="#b3323f"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></td><td>See section 7</td></tr>
   <tr><td>Independent security testing twice a year</td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><circle cx="8" cy="8" r="8" fill="#1d6b3a"/><path d="M4.4 8.4l2.4 2.4 4.8-5.3" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="No"><circle cx="8" cy="8" r="8" fill="#b3323f"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></td><td>For the firm to commission</td></tr>
 </table>
 <div class="note"><b>What is still missing, and why.</b> Three gaps follow decisions made for the pilot: PDF files only, no email, and no AI. Five are real gaps that could be built next: search inside documents, redaction, company sign-in, loading answers from Excel, and destroying downloaded files (the hardest, since it needs its own file reader). Certificates and security testing are bought by the firm, not built.</div>
-<p class="meta">What Ansarada charges is by quote or subscription and is not compared here. Hornburg's running cost is in section 6.</p>
+<p class="meta">What Ansarada charges is by quote or subscription and is not compared here. Hornburg's running cost is in section 8.</p>
 </section>
 
-<section class="new-page">
-<h2>3. How it is put together</h2>
+<section>
+<h2 id="s5">5. How it is put together</h2>
 <p>Most software runs on a computer that someone rents and looks after around the clock. Hornburg does not. It runs on Cloudflare, a company that operates a worldwide network, and uses five of its ready-made services. Cloudflare keeps them running and secure; the firm pays only for what is used.</p>
 <p>Think of it as a building with a front desk and four back rooms. Visitors only ever meet the front desk.</p>
 
@@ -207,7 +327,7 @@
   <tr><td>In-tray</td><td>Holds a new upload for a few seconds while it is checked to be a genuine, safe PDF and cut into pages.</td><td>Queues</td></tr>
 </table>
 
-<div style="break-before: page">
+<div class="sub pb">
 <h3>Architecture diagram</h3>
 <p>The same picture with the real component names, for a technical reader.</p>
 <figure>
@@ -261,14 +381,16 @@
   <td><b>A</b>&nbsp; The Worker stores the original in R2, records a new version in the room object and puts a message on the queue.<br><b>B</b>&nbsp; The queue hands the message to the consumer, which checks the PDF, writes one file per page to R2 and tells the room object the result.</td></tr>
 </table>
 </div>
-
+<div class="sub">
 <h3>Why every deal gets its own locked room</h3>
 <p>The records of one deal are never stored alongside another's, so a mistake in one room cannot expose a different deal. It is also why the product can grow: a thousand deals are a thousand small separate rooms, not one enormous room that gets slower. Taking on more firms later does not need a rebuild.</p>
+</div>
+
 
 </section>
 
-<section class="new-page">
-<h2>4. How the watermark works</h2>
+<section>
+<h2 id="s6">6. How the watermark works</h2>
 <p>A watermark is text printed faintly across a page. Here it names the person reading. It is the main deterrent against leaks, so it is added before a page ever leaves the vault, not afterwards on the reader's computer where it could be switched off.</p>
 <figure>
 <svg viewBox="0 0 672 84" width="100%" role="img" aria-label="The six steps of opening a page">
@@ -296,17 +418,21 @@
 
 <div class="note"><b>What it does not do.</b> The stamp is part of the file, so it stays on downloads, printouts and screenshots, and there is no technical trick for fetching a page without it. A determined person with specialist PDF editing software could still scrub it from a file they have downloaded. Turning each page into a picture would close that gap, but the text could no longer be searched or copied and files would be much larger. That is not in this pilot.</div>
 
-<h3 style="break-before: page; margin-top: 0">Who can see what</h3>
+<div class="sub pb">
+<h3>Who can see what</h3>
 <p>Each group of outsiders (a bidder, a bank, a law firm) is a team. For any folder or document the firm chooses what a team may do: nothing, view on screen, download a stamped copy, or download the original. A folder can be opened to a team while one file inside it stays hidden. A new team sees nothing at all until the firm opens something to it, and the firm can preview the room exactly as any team sees it.</p>
 <figure>
 <svg viewBox="0 0 660 196" width="100%" role="img" aria-label="Example of rights per team"><text x="330" y="14" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222637">Bidder A</text><text x="450" y="14" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222637">Bidder B</text><text x="570" y="14" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222637">Firm admin</text><path d="M0 22H660" stroke="#dfe2ea"/><path d="M6 32h5l2 2h7v9h-14z" fill="none" stroke="#5b6171" stroke-width="1.1"/><text x="28" y="42" font-size="10" font-weight="700" fill="#222637">1  Overview</text><rect x="294" y="30" width="72" height="17" rx="8.5" fill="#e3f4ea"/><text x="330" y="42" text-anchor="middle" font-size="9" font-weight="600" fill="#1d6b3a">Download</text><rect x="414" y="30" width="72" height="17" rx="8.5" fill="#e3eefc"/><text x="450" y="42" text-anchor="middle" font-size="9" font-weight="600" fill="#1f5fae">View</text><rect x="534" y="30" width="72" height="17" rx="8.5" fill="#f6edf8"/><text x="570" y="42" text-anchor="middle" font-size="9" font-weight="600" fill="#79378b">Original</text><path d="M0 51H660" stroke="#eef0f4"/><path d="M6 57h5l2 2h7v9h-14z" fill="none" stroke="#5b6171" stroke-width="1.1"/><text x="28" y="67" font-size="10" font-weight="700" fill="#222637">2  Financials</text><rect x="294" y="55" width="72" height="17" rx="8.5" fill="#e3eefc"/><text x="330" y="67" text-anchor="middle" font-size="9" font-weight="600" fill="#1f5fae">View</text><rect x="414" y="55" width="72" height="17" rx="8.5" fill="#eef0f4"/><text x="450" y="67" text-anchor="middle" font-size="9" font-weight="600" fill="#5b6171">None</text><rect x="534" y="55" width="72" height="17" rx="8.5" fill="#f6edf8"/><text x="570" y="67" text-anchor="middle" font-size="9" font-weight="600" fill="#79378b">Original</text><path d="M0 76H660" stroke="#eef0f4"/><path d="M26 81h7l3 3v9h-10z" fill="none" stroke="#5b6171" stroke-width="1.1"/><text x="46" y="92" font-size="10" font-weight="400" fill="#222637">2.1  Audited accounts 2025.pdf</text><rect x="294" y="80" width="72" height="17" rx="8.5" fill="#e3eefc"/><text x="330" y="92" text-anchor="middle" font-size="9" font-weight="600" fill="#1f5fae">View</text><rect x="414" y="80" width="72" height="17" rx="8.5" fill="#eef0f4"/><text x="450" y="92" text-anchor="middle" font-size="9" font-weight="600" fill="#5b6171">None</text><rect x="534" y="80" width="72" height="17" rx="8.5" fill="#f6edf8"/><text x="570" y="92" text-anchor="middle" font-size="9" font-weight="600" fill="#79378b">Original</text><path d="M0 101H660" stroke="#eef0f4"/><path d="M26 106h7l3 3v9h-10z" fill="none" stroke="#5b6171" stroke-width="1.1"/><text x="46" y="117" font-size="10" font-weight="400" fill="#222637">2.2  Management accounts.pdf</text><rect x="294" y="105" width="72" height="17" rx="8.5" fill="#e3f4ea"/><text x="330" y="117" text-anchor="middle" font-size="9" font-weight="600" fill="#1d6b3a">Download</text><rect x="414" y="105" width="72" height="17" rx="8.5" fill="#eef0f4"/><text x="450" y="117" text-anchor="middle" font-size="9" font-weight="600" fill="#5b6171">None</text><rect x="534" y="105" width="72" height="17" rx="8.5" fill="#f6edf8"/><text x="570" y="117" text-anchor="middle" font-size="9" font-weight="600" fill="#79378b">Original</text><path d="M0 126H660" stroke="#eef0f4"/><path d="M6 132h5l2 2h7v9h-14z" fill="none" stroke="#5b6171" stroke-width="1.1"/><text x="28" y="142" font-size="10" font-weight="700" fill="#222637">3  Legal</text><rect x="294" y="130" width="72" height="17" rx="8.5" fill="#eef0f4"/><text x="330" y="142" text-anchor="middle" font-size="9" font-weight="600" fill="#5b6171">None</text><rect x="414" y="130" width="72" height="17" rx="8.5" fill="#eef0f4"/><text x="450" y="142" text-anchor="middle" font-size="9" font-weight="600" fill="#5b6171">None</text><rect x="534" y="130" width="72" height="17" rx="8.5" fill="#f6edf8"/><text x="570" y="142" text-anchor="middle" font-size="9" font-weight="600" fill="#79378b">Original</text><path d="M0 151H660" stroke="#eef0f4"/><path d="M26 156h7l3 3v9h-10z" fill="none" stroke="#5b6171" stroke-width="1.1"/><text x="46" y="167" font-size="10" font-weight="400" fill="#222637">3.1  Share purchase agreement.pdf</text><rect x="294" y="155" width="72" height="17" rx="8.5" fill="#eef0f4"/><text x="330" y="167" text-anchor="middle" font-size="9" font-weight="600" fill="#5b6171">None</text><rect x="414" y="155" width="72" height="17" rx="8.5" fill="#fbe9eb"/><text x="450" y="167" text-anchor="middle" font-size="9" font-weight="600" fill="#a32a36">Hidden</text><rect x="534" y="155" width="72" height="17" rx="8.5" fill="#f6edf8"/><text x="570" y="167" text-anchor="middle" font-size="9" font-weight="600" fill="#79378b">Original</text><path d="M0 176H660" stroke="#eef0f4"/></svg>
 <figcaption>An example. Bidder A may view Financials but download only one file in it; the nearest setting wins. Bidder B has been given nothing in Legal, and one document there is also switched off, so Bidder B cannot tell it exists.</figcaption>
 </figure>
+</div>
+
 
 </section>
 
 <section>
-<h2>5. Security, and the SOC 2 check</h2>
+<h2 id="s7">7. Security, and the SOC 2 check</h2>
+<div class="sub">
 <h3>What protects the documents</h3>
 <figure>
 <svg viewBox="0 0 660 270" width="100%" role="img" aria-label="Layers of protection around a document"><rect x="0" y="0" width="660" height="270" rx="8" fill="#ede4f1"/><text x="12" y="17" font-size="10" font-weight="700" fill="#222637">Cloudflare network</text><text x="648" y="17" text-anchor="end" font-size="9" fill="#3d4254">Encryption in transit and at rest, protection from floods of traffic</text><rect x="34" y="27" width="592" height="216" rx="8" fill="#e2d0e8"/><text x="46" y="44" font-size="10" font-weight="700" fill="#222637">Sign-in</text><text x="614" y="44" text-anchor="end" font-size="9" fill="#3d4254">Password, lockout after five failures, optional code from a phone app</text><rect x="68" y="54" width="524" height="162" rx="8" fill="#d3b6dc"/><text x="80" y="71" font-size="10" font-weight="700" fill="#222637">Room</text><text x="580" y="71" text-anchor="end" font-size="9" fill="#3d4254">Membership, access end date, terms to accept, automatic sign-out</text><rect x="102" y="81" width="456" height="108" rx="8" fill="#bf93cb"/><text x="114" y="98" font-size="10" font-weight="700" fill="#222637">Folder and document rights</text><text x="546" y="98" text-anchor="end" font-size="9" fill="#3d4254">None, view, download or original, per team</text><rect x="136" y="108" width="388" height="54" rx="8" fill="#a568b6"/><text x="148" y="125" font-size="10" font-weight="700" fill="#222637">Watermark</text><text x="512" y="125" text-anchor="end" font-size="9" fill="#3d4254">The reader's name on every page and download</text><rect x="170" y="135" width="320" height="0" /><rect x="250" y="141" width="160" height="0"/><rect x="170" y="135" width="320" height="0"/><g><rect x="262" y="143" width="136" height="0"/></g><rect x="255" y="138" width="150" height="30" rx="6" fill="#fff" stroke="#79378b"/><text x="330" y="157.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#79378b">The document</text></svg>
@@ -316,7 +442,7 @@
 <table>
   <tr><th style="width:27%">Protection</th><th>In plain terms</th></tr>
   <tr><td>Passwords</td><td>At least 12 characters, stored scrambled so nobody, including the firm, can read them. Five wrong tries lock the account for 15 minutes.</td></tr>
-  <tr><td>Two-step sign-in</td><td>After the password, a six-digit code from an app on the person's phone. Optional per person; a room can make it compulsory for everyone, the firm's own staff included. <b>Switched off for the demo</b>: it is built and tested, and one setting turns it on (see section 7).</td></tr>
+  <tr><td>Two-step sign-in</td><td>After the password, a six-digit code from an app on the person's phone. Optional per person; a room can make it compulsory for everyone, the firm's own staff included. <b>Switched off for the demo</b>: it is built and tested, and one setting turns it on (see section 11).</td></tr>
   <tr><td>Access end dates</td><td>A person's access can be set to stop on a chosen date, and can be switched off instantly at any time.</td></tr>
   <tr><td>Automatic sign-out</td><td>After a period of inactivity that each room sets, and in any case a day after signing in.</td></tr>
   <tr><td>Upload checks</td><td>Only genuine PDFs are accepted. A PDF carrying hidden scripts, commands or attached files, the usual way a PDF delivers a virus, is refused.</td></tr>
@@ -325,7 +451,8 @@
   <tr><td>No shortcuts</td><td>No email is sent, so there are no links to intercept. Invites and password resets are one-time links, valid 7 days, passed on by hand. A firm cannot reset the password of an outsider who also uses another firm's room.</td></tr>
   <tr><td>Browser safeguards</td><td>The site refuses to be embedded in other sites, loads nothing from third parties, and printing from the document viewer is switched off.</td></tr>
 </table>
-
+</div>
+<div class="sub">
 <h3>Security compared with what Ansarada publishes</h3>
 <p>Taken from Ansarada's public website, help pages and terms on 28 November 2026. I did not have access to the product itself, so features they do not describe publicly are not listed.</p>
 <p class="key"><span><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Yes"><circle cx="8" cy="8" r="8" fill="#1d6b3a"/><path d="M4.4 8.4l2.4 2.4 4.8-5.3" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> built</span><span><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="Partly"><circle cx="8" cy="8" r="8" fill="#b97a00"/><path d="M4.6 8h6.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg> partly</span><span><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="No"><circle cx="8" cy="8" r="8" fill="#b3323f"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg> not built or not done</span></p>
@@ -345,7 +472,8 @@
   <tr><td>Outside security testers every six months</td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="No"><circle cx="8" cy="8" r="8" fill="#b3323f"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></td><td>The firm must commission this</td></tr>
   <tr><td>ISO 27001 and SOC 2 certificates</td><td class="c"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="No"><circle cx="8" cy="8" r="8" fill="#b3323f"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></td><td>See below</td></tr>
 </table>
-
+</div>
+<div class="sub">
 <h3>The SOC 2 check</h3>
 <p>SOC 2 is a report that an independent audit firm writes about a company: its people, its written rules and months of evidence that the rules are followed, as well as its software. So software cannot be "SOC 2 compliant" by itself, and <b>Hornburg is not certified</b>. I checked the product against the SOC 2 criteria to see how far it gets the firm.</p>
 <figure>
@@ -366,12 +494,15 @@
   <tr><td>Company rules, training, risk register, incident plan</td><td class="no"><svg class="ic" viewBox="0 0 16 16" role="img" aria-label="No"><circle cx="8" cy="8" r="8" fill="#b3323f"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg> Not started</td><td>The firm's own work, and the larger part of an audit</td></tr>
 </table>
 <p>The full review, with eight product gaps in the order to close them and the list of what the firm must do itself, is in the repository at <a href="https://github.com/RuffBudda/hornburg/blob/main/docs/soc2-readiness.md">docs/soc2-readiness.md</a>.</p>
+</div>
+
 </section>
 
-<section class="new-page">
-<h2>6. What it costs to run</h2>
+<section>
+<h2 id="s8">8. What it costs to run</h2>
 <p>Cloudflare charges a flat $5 a month, which already includes a generous allowance of everything except document storage. Storage costs about one and a half cents per gigabyte a month, and there is no charge for people downloading. So for a pilot the bill is $5 plus a few cents of storage.</p>
 
+<div class="sub">
 <h3>Three sizes</h3>
 <figure>
 <svg viewBox="0 0 672 150" width="100%" role="img" aria-label="Where the monthly cost goes at three sizes"><text x="0" y="25" font-size="10" font-weight="700" fill="#222637">Pilot</text><rect x="92.0" y="10" width="429.2" height="22" rx="3" fill="#79378b"/><text x="306.6" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">$5.00</text><rect x="523.2" y="10" width="36.8" height="22" rx="3" fill="#2a78d6"/><text x="572" y="25" font-size="10.5" font-weight="700" fill="#222637">$5.45</text><text x="609" y="25" font-size="9" fill="#5b6171">a month</text><text x="0" y="65" font-size="10" font-weight="700" fill="#222637">Busy firm</text><rect x="92.0" y="50" width="203.2" height="22" rx="3" fill="#79378b"/><text x="193.6" y="65" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">$5.00</text><rect x="297.2" y="50" width="238.1" height="22" rx="3" fill="#2a78d6"/><text x="416.3" y="65" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">$5.85</text><rect x="537.4" y="50" width="18.5" height="22" rx="3" fill="#1baf7a"/><rect x="557.9" y="50" width="2.1" height="22" rx="3" fill="#eda100"/><text x="572" y="65" font-size="10.5" font-weight="700" fill="#222637">$11.45</text><text x="616" y="65" font-size="9" fill="#5b6171">a month</text><text x="0" y="105" font-size="10" font-weight="700" fill="#222637">50 firms</text><rect x="92.0" y="90" width="23.9" height="22" rx="3" fill="#79378b"/><rect x="117.9" y="90" width="307.6" height="22" rx="3" fill="#2a78d6"/><text x="271.7" y="105" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">$59.85</text><rect x="427.5" y="90" width="82.8" height="22" rx="3" fill="#1baf7a"/><text x="468.9" y="105" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222637">$16.40</text><rect x="512.3" y="90" width="47.7" height="22" rx="3" fill="#eda100"/><text x="536.2" y="105" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222637">$9.60</text><text x="572" y="105" font-size="10.5" font-weight="700" fill="#222637">$90.85</text><text x="616" y="105" font-size="9" fill="#5b6171">a month</text><rect x="92" y="134" width="10" height="10" rx="2" fill="#79378b"/><text x="107" y="143" font-size="9.5" fill="#2b2f3d">Flat monthly fee</text><rect x="210.8" y="134" width="10" height="10" rx="2" fill="#2a78d6"/><text x="225.8" y="143" font-size="9.5" fill="#2b2f3d">Document storage</text><rect x="329.6" y="134" width="10" height="10" rx="2" fill="#1baf7a"/><text x="344.6" y="143" font-size="9.5" fill="#2b2f3d">Stamping pages</text><rect x="437.8" y="134" width="10" height="10" rx="2" fill="#eda100"/><text x="452.8" y="143" font-size="9.5" fill="#2b2f3d">Traffic and room activity</text></svg>
@@ -402,7 +533,8 @@
   <li>Prices are Cloudflare's published rates in November 2026. Check them before budgeting.</li>
 </ul></div>
 <p>Not in these figures: an independent security test, an audit firm for SOC 2, a web address of your own (about $10 to $15 a year), and anyone's time.</p>
-
+</div>
+<div class="sub">
 <h3>Cloudflare's price list</h3>
 <p>For anyone who wants to check the arithmetic. "CPU time" is how long Cloudflare's computers spend working, which here is mostly the stamping of pages.</p>
 <table class="keep">
@@ -413,7 +545,8 @@
   <tr><td>Locked rooms (Durable Objects)</td><td>1 million requests, 400,000 GB-seconds, 5 GB</td><td>$0.15 per million requests, $12.50 per million GB-seconds, $0.20 per GB</td></tr>
   <tr><td>In-tray (Queues)</td><td>1 million operations</td><td>$0.40 per million operations</td></tr>
 </table>
-
+</div>
+<div class="sub">
 <h3>Compared with renting a server</h3>
 <table class="keep">
   <tr><th style="width:42%">Option</th><th class="n" style="width:20%">Lowest monthly cost</th><th>Trade-off</th></tr>
@@ -422,41 +555,173 @@
   <tr><td>DigitalOcean server + managed Postgres + R2</td><td class="n">about $21</td><td>The database is looked after, but the server is still yours to secure and scale.</td></tr>
 </table>
 <p class="meta">DigitalOcean figures are entry-level list prices (smallest server about $6, Spaces $5, smallest managed Postgres about $15) and were not re-checked for this document.</p>
+</div>
+
 </section>
 
-<section class="new-page">
-<h2>7. Deploy it yourself</h2>
+<section>
+<h2 id="s9">9. Why Ansarada costs so much more</h2>
+<p>Hornburg's hosting bill is a few dollars a month. Ansarada charges hundreds or thousands. That gap invites the question of whether Ansarada is making an enormous profit. The short answer: on the hosting, almost certainly yes; as a company, no. In its last years as a listed company it lost money.</p>
+<div class="sub">
+<h3>What Ansarada charges</h3>
+<p>Ansarada prices by how much is stored, with unlimited users. These are the rates reported from Ansarada's own pricing guide, in US dollars a month. Some sources say Ansarada now quotes per deal instead of publishing rates, so treat these as indicative and ask Ansarada for a current quote.</p>
+<table class="keep">
+  <tr><th style="width:34%">Room size</th><th class="n">Paid month by month</th><th class="n">On a 12-month term</th></tr>
+  <tr><td>50 MB</td><td class="n">$99</td><td class="n">$69</td></tr>
+  <tr><td>250 MB</td><td class="n">$479</td><td class="n">$244</td></tr>
+  <tr><td>1 GB</td><td class="n">$1,479</td><td class="n">$699</td></tr>
+  <tr><td>2 GB</td><td class="n">$2,049</td><td class="n">$979</td></tr>
+  <tr><td>20 GB</td><td class="n">$8,579</td><td class="n">$5,134</td></tr>
+</table>
+<div class="cards">
+  <div class="card"><strong>Ansarada, 20 GB room</strong><b>$5,134</b><span>a month on a 12-month term, as reported.</span></div>
+  <div class="card"><strong>Hornburg, 20 GB of documents</strong><b>about $5.50</b><span>a month, hosting only (section 8).</span></div>
+</div>
+<p class="meta">These two numbers do not buy the same thing. The rest of this section explains the difference.</p>
+</div>
+<div class="sub">
+<h3>Ansarada's finances</h3>
+<p>Ansarada Group was listed on the Australian stock exchange, so its accounts were public until it was bought. Its financial year ends on 30 June. Figures are in Australian dollars.</p>
+<figure>
+<svg viewBox="0 0 672 112" width="100%" role="img" aria-label="Ansarada revenue and net result by year"><defs><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#d3b6dc"/><rect width="3" height="6" fill="#79378b"/></pattern></defs><text x="0" y="23" font-size="10" font-weight="700" fill="#222637">FY2022</text><rect x="62" y="8" width="322" height="22" rx="3" fill="#79378b"/><text x="392" y="23" font-size="10" font-weight="700" fill="#222637">A$48.3m revenue</text><text x="496" y="23" font-size="9.5" fill="#b3323f">A$8.6m loss</text><text x="0" y="57" font-size="10" font-weight="700" fill="#222637">FY2023</text><rect x="62" y="42" width="345" height="22" rx="3" fill="#79378b"/><text x="415" y="57" font-size="10" font-weight="700" fill="#222637">A$51.8m revenue</text><text x="519" y="57" font-size="9.5" fill="#b3323f">A$5.1m loss</text><text x="0" y="91" font-size="10" font-weight="700" fill="#222637">FY2024</text><rect x="62" y="76" width="378" height="22" rx="3" fill="url(#hx)"/><text x="448" y="91" font-size="10" font-weight="700" fill="#222637">A$56.7m revenue</text><text x="552" y="91" font-size="9.5" fill="#b3323f">about A$1.2m loss</text></svg>
+<figcaption>Revenue grew each year, and each year ended in a loss. The striped FY2024 bar comes from a financial data website, not from the annual report, so it is less certain.</figcaption>
+</figure>
+<table class="keep">
+  <tr><th style="width:34%">Fact</th><th>Figure</th></tr>
+  <tr><td>Revenue, year to June 2023</td><td>A$51.8 million, up about 7% from A$48.3 million</td></tr>
+  <tr><td>Net result, year to June 2023</td><td>A loss of A$5.1 million (a loss of A$8.6 million the year before)</td></tr>
+  <tr><td>Where revenue came from</td><td>About 80% from deal data rooms</td></tr>
+  <tr><td>Sale of the company</td><td>Bought by Datasite, a larger data room company, for A$2.50 a share in cash, about A$230 to A$240 million in total. Agreed February 2024, completed around the end of August 2024</td></tr>
+  <tr><td>Since the sale</td><td>Ansarada is privately owned and no longer publishes accounts, so there are no newer figures</td></tr>
+  <tr><td>Not found</td><td>Its gross margin (what is left after hosting and direct costs) and its number of customers. I could not confirm either from a source I trust, so they are left out</td></tr>
+</table>
+</div>
+<div class="sub">
+<h3>So where does the money go?</h3>
+<p>A company that takes in A$52 million and still loses A$5 million is spending nearly all of it. For a business like this the spending is on people, not computers. This list is my reading of how data room companies work, not a breakdown from Ansarada's accounts.</p>
+<ul>
+  <li><b>Selling.</b> Data rooms are sold deal by deal to bankers and lawyers, which takes a large sales and marketing team. This is usually the biggest cost.</li>
+  <li><b>Round-the-clock support.</b> People who answer the phone at 2 a.m. during a live deal, and who will set up the room and load the documents for you.</li>
+  <li><b>Certificates and testing.</b> ISO 27001 and SOC 2 audits, security testing twice a year, lawyers and insurance.</li>
+  <li><b>Building the product.</b> Handling Office files, redaction, AI features, search and connections to other systems.</li>
+</ul>
+<p>The price is also set by what a deal is worth, not by what the service costs to run. On a transaction worth hundreds of millions, a five-figure data room bill is small, and it is often passed on as a deal cost. Nobody chooses the cheap option if it might put the deal at risk, so there is little pressure on prices.</p>
+</div>
+<div class="sub">
+<h3>What Hornburg's figure leaves out</h3>
+<table class="keep">
+  <tr><th style="width:34%">Included in Ansarada's price</th><th>With Hornburg</th></tr>
+  <tr><td>Hosting</td><td>About $5.50 a month at pilot size</td></tr>
+  <tr><td>Someone to run it</td><td>The firm's own time, or a contractor</td></tr>
+  <tr><td>Support during a live deal</td><td>None, unless the firm arranges it</td></tr>
+  <tr><td>Independent security testing</td><td>Not done; typically several thousand dollars each time</td></tr>
+  <tr><td>SOC 2 and ISO 27001</td><td>Not held; the audit and the tools for it cost far more than the hosting</td></tr>
+  <tr><td>Fixes and new features</td><td>A developer's time</td></tr>
+  <tr><td>Someone to hold responsible</td><td>The firm carries the risk itself</td></tr>
+</table>
+<div class="note"><b>The fair comparison.</b> Hornburg is far cheaper to run, but the gap is smaller than $5 against $5,000 suggests. The saving is real for a firm that already has someone technical it trusts and is willing to pay for a security test. For a firm that wants to hand the whole thing to a vendor, the vendor's price is paying for exactly that.</div>
+<p class="meta">Sources: Ansarada's FY2023 results and annual report on the ASX; Ansarada's announcement of the Datasite scheme, 13 February 2024; MarketScreener and Yahoo Finance summaries; Ansarada's pricing guide and third-party pricing reviews, read on 28 November 2026.</p>
+</div>
+
+</section>
+
+
+<section>
+<h2 id="s10">10. The code, and where each feature lives</h2>
+<p>All of Hornburg is about 6,700 lines of code in one folder, kept on GitHub. It has two halves: the part that runs on Cloudflare and makes every decision (the "back end", in <code>src/</code>), and the screens people see in their browser (the "front end", in <code>web/</code>). The screens never decide who may see something; they only ask the back end.</p>
+<figure>
+<svg viewBox="0 0 672 196" width="100%" role="img" aria-label="Map of the code folders">
+<g fill="#5b6171">
+<rect x="0" y="0" width="672" height="196" rx="8" fill="#f8f8fb" stroke="#dfe2ea"/>
+<text x="14" y="20" font-size="10.5" font-weight="700" fill="#222637">hornburg/</text>
+<rect x="14" y="32" width="316" height="150" rx="6" fill="#fff" stroke="#79378b"/><rect x="14" y="32" width="316" height="20" rx="6" fill="#79378b"/><text x="24" y="46" font-size="10" font-weight="700" fill="#fff" xml:space="preserve">src/   back end, runs on Cloudflare</text><text x="24" y="67" xml:space="preserve" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2">auth/    sign-in, passwords, sessions, two-step, sign-in log</text><text x="24" y="80" xml:space="preserve" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2">firms/   rooms, staff, invite and reset links</text><text x="24" y="93" xml:space="preserve" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2">room/    one room: folders, rights, teams, Q&amp;A, reports, logbook</text><text x="24" y="106" xml:space="preserve" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2">pdf/     checking uploads, splitting pages, the watermark</text><text x="24" y="119" xml:space="preserve" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2">files/   upload, view, download, zip archive, erase</text><text x="24" y="132" xml:space="preserve" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2">index.ts the front door: routes each request, adds safeguards</text><text x="24" y="145" xml:space="preserve" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2">assets/  the font used for the watermark</text><rect x="342" y="32" width="316" height="72" rx="6" fill="#fff" stroke="#2a78d6"/><rect x="342" y="32" width="316" height="20" rx="6" fill="#2a78d6"/><text x="352" y="46" font-size="10" font-weight="700" fill="#fff" xml:space="preserve">web/   front end, the screens</text><text x="352" y="67" xml:space="preserve" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2">src/     one file per screen: documents, viewer, people,</text><text x="352" y="80" xml:space="preserve" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2">         questions, reports, settings, security</text><text x="352" y="93" xml:space="preserve" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2">public/  icon and browser security rules</text><rect x="342" y="112" width="152" height="70" rx="6" fill="#fff" stroke="#3d4254"/><rect x="342" y="112" width="152" height="20" rx="6" fill="#3d4254"/><text x="352" y="126" font-size="10" font-weight="700" fill="#fff" xml:space="preserve">test/   55 automated checks</text><text x="352" y="147" xml:space="preserve" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2">flow       a whole deal</text><text x="352" y="160" xml:space="preserve" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2">security   the safeguards</text><text x="352" y="173" xml:space="preserve" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2">units      small rules</text><rect x="506" y="112" width="152" height="70" rx="6" fill="#fff" stroke="#3d4254"/><rect x="506" y="112" width="152" height="20" rx="6" fill="#3d4254"/><text x="516" y="126" font-size="10" font-weight="700" fill="#fff" xml:space="preserve">Other</text><text x="516" y="147" xml:space="preserve" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2">migrations/   database tables</text><text x="516" y="160" xml:space="preserve" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2">docs/         this guide, API</text><text x="516" y="173" xml:space="preserve" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2">wrangler.jsonc  settings</text>
+</g>
+</svg>
+<figcaption>The folders. Purple is the part that enforces the rules; blue is what people see.</figcaption>
+</figure>
+<div class="sub">
+<h3>How a change is made safely</h3>
+<ol>
+  <li>A developer changes the code on their own computer and runs <code>npm test</code>. The 55 checks include "a team sees nothing until granted a right" and "one firm cannot reach another firm's room".</li>
+  <li>They send the change to GitHub, where it is recorded with their name and the date.</li>
+  <li>Someone runs <code>npx wrangler deploy</code> to publish it to Cloudflare. If something is wrong, Cloudflare can roll back to the previous version in one step.</li>
+</ol>
+<div class="note"><b>One thing still to switch on.</b> The step that runs the checks automatically on GitHub for every change is written but not yet published, and nothing yet requires a second person to review a change. Both are small jobs and both matter for SOC 2.</div>
+</div>
+<div class="sub pb">
+<h3>Where each feature lives</h3>
+<p>For each feature: the file that enforces it on Cloudflare, and the screen that shows it. A developer asked to change something starts in the file named here.</p>
+<table>
+  <tr><th style="width:27%">Feature</th><th style="width:38%">Rule enforced in</th><th>Screen</th></tr>
+  <tr><th colspan="3">Getting in</th></tr>
+  <tr><td>Sign-in, password rules, lockout</td><td><code>src/auth/routes.ts, password.ts</code></td><td><code>web/src/main.tsx</code></td></tr>
+  <tr><td>Staying signed in, automatic sign-out</td><td><code>src/auth/core.ts</code></td><td>none, it happens behind the scenes</td></tr>
+  <tr><td>Two-step sign-in</td><td><code>src/auth/totp.ts, routes.ts</code></td><td><code>web/src/security.tsx</code></td></tr>
+  <tr><td>First-run setup of the firm</td><td><code>src/auth/routes.ts</code></td><td><code>web/src/main.tsx</code></td></tr>
+  <tr><td>Invite and reset links</td><td><code>src/firms/routes.ts, src/auth/core.ts</code></td><td><code>web/src/people.tsx</code></td></tr>
+  <tr><th colspan="3">Documents</th></tr>
+  <tr><td>Upload, replace, retry</td><td><code>src/files/routes.ts, src/room/room-do.ts</code></td><td><code>documents.tsx, uploads.ts</code></td></tr>
+  <tr><td>Checking a PDF, refusing risky ones</td><td><code>src/pdf/split.ts, queue.ts</code></td><td>error shown in <code>documents.tsx</code></td></tr>
+  <tr><td>Folders, numbering, move, rename, search</td><td><code>src/room/api.ts, core.ts, numbering.ts</code></td><td><code>web/src/documents.tsx</code></td></tr>
+  <tr><td>The watermark</td><td><code>src/pdf/stamp.ts</code></td><td>wording set in <code>settings.tsx</code></td></tr>
+  <tr><td>Viewing a page, downloading</td><td><code>src/files/routes.ts, src/room/room-do.ts</code></td><td><code>web/src/viewer.tsx</code></td></tr>
+  <tr><td>Download a folder, room archive</td><td><code>src/files/routes.ts, src/room/room-do.ts</code></td><td><code>documents.tsx, settings.tsx</code></td></tr>
+  <tr><th colspan="3">People and rights</th></tr>
+  <tr><td>Who may enter a room</td><td><code>src/auth/core.ts, src/room/core.ts</code></td><td>none</td></tr>
+  <tr><td>Rights per team, nearest setting wins</td><td><code>src/room/rights.ts, core.ts, api.ts</code></td><td><code>documents.tsx</code> (Permissions)</td></tr>
+  <tr><td>Teams, members, end dates, terms</td><td><code>src/room/api.ts</code></td><td><code>web/src/people.tsx</code></td></tr>
+  <tr><td>Firm staff</td><td><code>src/firms/routes.ts</code></td><td><code>web/src/people.tsx</code></td></tr>
+  <tr><th colspan="3">Questions, records and closing</th></tr>
+  <tr><td>Questions and answers</td><td><code>src/room/qa.ts</code></td><td><code>web/src/questions.tsx</code></td></tr>
+  <tr><td>Reports and the room logbook</td><td><code>src/room/reports.ts, core.ts</code></td><td><code>web/src/reports.tsx</code></td></tr>
+  <tr><td>Sign-in and account log</td><td><code>src/auth/events.ts, src/firms/routes.ts</code></td><td><code>web/src/security.tsx</code></td></tr>
+  <tr><td>Freeze, archive, erase a room</td><td><code>src/firms/routes.ts, src/files/routes.ts</code></td><td><code>web/src/settings.tsx</code></td></tr>
+  <tr><td>Browser safeguards</td><td><code>src/index.ts, web/public/_headers</code></td><td>none</td></tr>
+  <tr><td>Database tables</td><td><code>migrations/, src/room/schema.ts</code></td><td>none</td></tr>
+</table>
+</div>
+
+</section>
+
+<section>
+<h2 id="s11">11. Deploy it yourself</h2>
 <p>This part is for whoever sets it up, and it does need someone comfortable typing commands. They need a Cloudflare account on the $5 Workers Paid plan, and two free tools on their computer: Node.js (version 22 or newer) and Git. Each dark box below is typed into a terminal window. Allow about ten minutes.</p>
 
 <figure>
 <svg viewBox="0 0 672 84" width="100%" role="img" aria-label="The six deployment steps"><path d="M56 22H616" stroke="#cfd3dd" stroke-width="2"/><circle cx="56" cy="22" r="13" fill="#79378b" stroke="#fff" stroke-width="2"/><text x="56" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text><text x="56" y="52" text-anchor="middle" font-size="9.3" font-weight="700" fill="#222637">Get the</text><text x="56" y="64" text-anchor="middle" font-size="9.3" font-weight="700" fill="#222637">code</text><text x="56" y="78" text-anchor="middle" font-size="8.8" fill="#5b6171">about 2 min</text><circle cx="168" cy="22" r="13" fill="#79378b" stroke="#fff" stroke-width="2"/><text x="168" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text><text x="168" y="52" text-anchor="middle" font-size="9.3" font-weight="700" fill="#222637">Sign in</text><text x="168" y="64" text-anchor="middle" font-size="9.3" font-weight="700" fill="#222637">to Cloudflare</text><text x="168" y="78" text-anchor="middle" font-size="8.8" fill="#5b6171">about 1 min</text><circle cx="280" cy="22" r="13" fill="#79378b" stroke="#fff" stroke-width="2"/><text x="280" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text><text x="280" y="52" text-anchor="middle" font-size="9.3" font-weight="700" fill="#222637">Create database,</text><text x="280" y="64" text-anchor="middle" font-size="9.3" font-weight="700" fill="#222637">bucket, queue</text><text x="280" y="78" text-anchor="middle" font-size="8.8" fill="#5b6171">about 2 min</text><circle cx="392" cy="22" r="13" fill="#79378b" stroke="#fff" stroke-width="2"/><text x="392" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text><text x="392" y="52" text-anchor="middle" font-size="9.3" font-weight="700" fill="#222637">Set the</text><text x="392" y="64" text-anchor="middle" font-size="9.3" font-weight="700" fill="#222637">first-run secret</text><text x="392" y="78" text-anchor="middle" font-size="8.8" fill="#5b6171">about 1 min</text><circle cx="504" cy="22" r="13" fill="#79378b" stroke="#fff" stroke-width="2"/><text x="504" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text><text x="504" y="52" text-anchor="middle" font-size="9.3" font-weight="700" fill="#222637">Build and</text><text x="504" y="64" text-anchor="middle" font-size="9.3" font-weight="700" fill="#222637">publish</text><text x="504" y="78" text-anchor="middle" font-size="8.8" fill="#5b6171">about 3 min</text><circle cx="616" cy="22" r="13" fill="#79378b" stroke="#fff" stroke-width="2"/><text x="616" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">6</text><text x="616" y="52" text-anchor="middle" font-size="9.3" font-weight="700" fill="#222637">Create the</text><text x="616" y="64" text-anchor="middle" font-size="9.3" font-weight="700" fill="#222637">firm</text><text x="616" y="78" text-anchor="middle" font-size="8.8" fill="#5b6171">about 1 min</text></svg>
 <figcaption>The six steps, about ten minutes in all.</figcaption>
 </figure>
+<div class="sub">
 <h3>Step 1. Get the code</h3>
 <pre>git clone https://github.com/RuffBudda/hornburg.git
 cd hornburg
 npm install</pre>
-
+</div>
+<div class="sub">
 <h3>Step 2. Sign in to Cloudflare</h3>
 <pre>npx wrangler login</pre>
 <p>A browser window opens. Approve the request.</p>
-
+</div>
+<div class="sub">
 <h3>Step 3. Create the guest list, the vault and the in-tray</h3>
 <pre>npx wrangler d1 create hornburg
 npx wrangler r2 bucket create hornburg-files
 npx wrangler queues create hornburg-uploads</pre>
 <p>The first command prints a <code>database_id</code>. Open the file <code>wrangler.jsonc</code> and replace the row of zeros next to <code>database_id</code> with it.</p>
-
+</div>
+<div class="sub">
 <h3>Step 4. Set the first-run secret</h3>
 <pre>npx wrangler secret put BOOTSTRAP_TOKEN</pre>
 <p>Type any long random value and keep a copy. It is asked for once, when the firm is created. Without it, whoever finds the site first could claim it. If you are asked whether to create a new Worker called hornburg, answer yes.</p>
-
+</div>
+<div class="sub">
 <h3>Step 5. Build and publish</h3>
 <pre>npx wrangler d1 migrations apply hornburg --remote
 npm run build:web
 npx wrangler deploy</pre>
 <p>The last command prints the web address of your new site, ending in <code>workers.dev</code>.</p>
-
+</div>
+<div class="sub">
 <h3>Step 6. Create the firm</h3>
 <ol>
   <li>Open the address. The first screen asks for the firm name, your name and email, and the secret from Step 4.</li>
@@ -464,13 +729,16 @@ npx wrangler deploy</pre>
   <li>Create a room, add a team, upload a PDF, and give the team a right on it.</li>
   <li>Add a person to the team. Copy the invite link shown and send it to them yourself.</li>
 </ol>
-
+</div>
+<div class="sub">
 <h3>Optional: switch on two-step sign-in</h3>
 <p>It is off for the demo. Open <code>wrangler.jsonc</code>, change <code>"TWO_STEP": "off"</code> to <code>"TWO_STEP": "on"</code>, and run <code>npx wrangler deploy</code> again. A Security entry then appears in each person's menu, and each room gains a setting to make it compulsory.</p>
-
+</div>
+<div class="sub">
 <h3>Optional: your own web address</h3>
 <p>In the Cloudflare dashboard open Workers &amp; Pages, choose <code>hornburg</code>, then Settings, Domains &amp; Routes, and add a custom domain such as <code>rooms.yourfirm.com</code>. The domain must already be managed in Cloudflare.</p>
-
+</div>
+<div class="sub">
 <h3>Try it on your own computer first</h3>
 <pre>npm run build:web
 npx wrangler d1 migrations apply hornburg --local
@@ -478,6 +746,50 @@ npm run dev          <span class="c"># then open http://localhost:8787</span>
 npm test             <span class="c"># 55 automated checks</span></pre>
 
 <div class="note"><b>Before real deal documents go in.</b> This is a pilot. It has automated tests and was run from start to finish on a test computer, but it has not yet been deployed to Cloudflare or tested by independent security specialists. Commission that test, and decide how the vault will be backed up, first.</div>
+</div>
+
+</section>
+
+<section>
+<h2 id="s12">12. Questions people ask</h2>
+<div class="qa"><b>Someone forgot their password. What now?</b><p>A firm admin opens the person in the People screen and creates a reset link, which works once and lasts 7 days. The firm passes it on. Hornburg cannot email it.</p></div>
+<div class="qa"><b>Someone lost the phone they use for two-step sign-in.</b><p>The same reset link clears two-step sign-in, so they can set it up again on a new phone.</p></div>
+<div class="qa"><b>Can one bidder see who the other bidders are?</b><p>No. A team member cannot see other teams, the list of people, or any report. An answer shared with every team does not say who asked the question.</p></div>
+<div class="qa"><b>Can someone take a screenshot or a photo of the screen?</b><p>Yes, and no product can prevent that. The watermark is in the picture, so it still names them.</p></div>
+<div class="qa"><b>Can someone remove the watermark?</b><p>Not while reading in the browser. From a downloaded file, a person with specialist PDF software could. Give the download right only to people you would trust with the file.</p></div>
+<div class="qa"><b>Who can read the documents besides the people we invite?</b><p>Firm admins, and whoever controls the firm's Cloudflare account. Cloudflare stores the files encrypted but, like any hosting company, it holds the keys. Keep the Cloudflare account to two named people with strong sign-in.</p></div>
+<div class="qa"><b>What happens if Cloudflare has an outage?</b><p>The room is unavailable until Cloudflare recovers. Nothing is lost. There is no second provider to fall back on.</p></div>
+<div class="qa"><b>Could we lose documents?</b><p>Cloudflare keeps several copies of each file. The risk is a person deleting something: a document erased or replaced in the vault cannot be brought back. Keep the originals elsewhere until a backup routine is in place.</p></div>
+<div class="qa"><b>How big can it get?</b><p>Each PDF can be up to 50 MB. There is no limit on people or rooms. A folder download is capped at 200 documents or 500 MB, and a room archive at 3 GB.</p></div>
+<div class="qa"><b>What happens when a deal ends?</b><p>Archive the room, download the archive (every original, the index and the logbook), then erase the room. Erasing is permanent and is recorded in the firm's log.</p></div>
+<div class="qa"><b>Who owns the data?</b><p>The firm. Everything sits in the firm's own Cloudflare account, and the code is on GitHub. Nobody else runs it.</p></div>
+<div class="qa"><b>What would it take to use this on a real deal?</b><p>Deploy it, switch on two-step sign-in, have independent specialists test it, and set up a backup. Section 7 lists the rest.</p></div>
+</section>
+
+<section>
+<h2 id="s13">13. Words used in this guide</h2>
+<table>
+  <tr><th style="width:27%">Word</th><th>What it means here</th></tr>
+  <tr><td><b>Archive</b></td><td>To close a room for good. People outside the firm lose access; the firm can still read it.</td></tr>
+  <tr><td><b>Audit trail (logbook)</b></td><td>A list of everything anyone did in a room, with time and internet address. It cannot be edited from inside Hornburg.</td></tr>
+  <tr><td><b>Back end</b></td><td>The part of the software that runs on Cloudflare and enforces the rules.</td></tr>
+  <tr><td><b>Bucket</b></td><td>Cloudflare's word for a place that stores files. Hornburg has one, called the vault in this guide.</td></tr>
+  <tr><td><b>Cloudflare</b></td><td>The company whose worldwide network Hornburg runs on. The firm pays Cloudflare directly.</td></tr>
+  <tr><td><b>Data room</b></td><td>A secure online place where a seller shares confidential documents with possible buyers during a deal.</td></tr>
+  <tr><td><b>Deploy</b></td><td>To publish the software to Cloudflare so people can use it.</td></tr>
+  <tr><td><b>Durable Object</b></td><td>Cloudflare's name for a small private program with its own database. Hornburg starts one for each room.</td></tr>
+  <tr><td><b>Encryption</b></td><td>Scrambling information so that only someone with the key can read it.</td></tr>
+  <tr><td><b>Front end</b></td><td>The screens people see in their browser.</td></tr>
+  <tr><td><b>GitHub</b></td><td>A website that stores the code and the history of every change to it.</td></tr>
+  <tr><td><b>Internet (IP) address</b></td><td>The number that identifies where a person connected from. It appears in the watermark and the logbook.</td></tr>
+  <tr><td><b>Penetration test</b></td><td>Hiring specialists to try to break in, so the weaknesses are found by friends first.</td></tr>
+  <tr><td><b>Right</b></td><td>What a team may do with a folder or document: nothing, view, download, or original.</td></tr>
+  <tr><td><b>SOC 2</b></td><td>A report by an independent auditor on how well a company protects its customers' data.</td></tr>
+  <tr><td><b>Team</b></td><td>A group of outside people who share the same rights, such as one bidder.</td></tr>
+  <tr><td><b>Two-step sign-in</b></td><td>Signing in with a password and then a six-digit code from an app on your phone.</td></tr>
+  <tr><td><b>Watermark</b></td><td>Text printed faintly across a page. Here it names the reader.</td></tr>
+  <tr><td><b>Worker</b></td><td>Cloudflare's name for a program that runs on its network only when someone makes a request. Hornburg is one.</td></tr>
+</table>
 </section>
 
 </body>
