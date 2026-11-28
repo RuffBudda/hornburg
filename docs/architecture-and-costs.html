@@ -7,7 +7,7 @@
   @page { size: A4; margin: 17mm 17mm 20mm 17mm;
     @bottom-left { content: "Hornburg: how it is built, secured and what it costs"; font: 8pt Inter, Arial, sans-serif; color: #8a90a2; }
     @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Inter, Arial, sans-serif; color: #8a90a2; } }
-  @page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+  @page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
   :root { --ink: #222637; --text: #2b2f3d; --muted: #5b6171; --accent: #79378b; --tint: #f6edf8; --line: #dfe2ea; --subtle: #f6f7fa; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 10.2pt/1.5 Inter, "Noto Sans", "Helvetica Neue", Arial, sans-serif; color: var(--text); }
@@ -56,67 +56,58 @@
   .sub { break-inside: avoid; }
   .sub.pb { break-before: page; } .sub.pb > h3 { margin-top: 0; }
   .qa { break-inside: avoid; margin: 0 0 9pt; padding-left: 10pt; border-left: 2pt solid var(--line); } .qa b { color: var(--ink); } .qa p { margin: 2pt 0 0; }
-  .cover { height: 256mm; display: flex; flex-direction: column; break-after: page; }
-  .cover-mid { margin-top: 62mm; border-left: 4pt solid var(--accent); padding-left: 16pt; }
-  .cover h1 { font-size: 31pt; margin: 6pt 0 12pt; max-width: 150mm; }
-  .cover .lead { font-size: 12.5pt; max-width: 140mm; }
-  .kicker { font-size: 9pt; font-weight: 700; letter-spacing: .14em; color: var(--accent); }
-  .cover-facts { display: flex; gap: 10pt; margin-top: 22mm; }
-  .cover-facts div { flex: 1; background: var(--tint); border-radius: 6pt; padding: 11pt 13pt; }
-  .cover-facts b { display: block; font-size: 17pt; color: var(--accent); letter-spacing: -.02em; }
-  .cover-facts span { font-size: 9.2pt; color: var(--muted); }
-  .cover-foot { margin-top: auto; display: flex; gap: 10pt; border-top: 1pt solid var(--line); padding-top: 10pt; font-size: 8.8pt; color: var(--muted); }
-  .cover-foot div { flex: 1; } .cover-foot b { color: var(--ink); font-size: 9.6pt; }
-  .contents { break-after: page; }
-  h2.plain { font-size: 20pt; margin-bottom: 14pt; }
-  .trow { display: flex; align-items: baseline; gap: 8pt; padding: 6.6pt 0; border-bottom: 1pt solid var(--line); color: var(--text); }
-  .tn { flex: 0 0 18pt; font-weight: 700; color: var(--accent); font-size: 11pt; }
-  .tt b { color: var(--ink); font-size: 10.8pt; } .tt i { font-style: normal; color: var(--muted); font-size: 9.2pt; margin-left: 8pt; }
-  .dots { flex: 1; border-bottom: 1pt dotted #b9bdca; transform: translateY(-3pt); }
-  .pg { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .cover { position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page; background: #fff; }
+  .cover-mark { position: absolute; right: -22mm; bottom: -40mm; width: 132mm; opacity: .1; }
+  .cover-logo { position: absolute; left: 24mm; top: 24mm; width: 46mm; }
+  .cover-title { position: absolute; left: 24mm; top: 96mm; width: 150mm; }
+  .cover-title h1 { font-size: 35pt; line-height: 1.12; letter-spacing: -.025em; margin: 0 0 14pt; color: var(--ink); }
+  .cover-title p { font-size: 12.5pt; line-height: 1.5; color: var(--muted); max-width: 112mm; margin: 0; }
+  .cover-foot { position: absolute; left: 24mm; bottom: 24mm; display: flex; gap: 18pt; font-size: 9.5pt; color: var(--muted); }
+  .cover-foot a { color: var(--ink); font-weight: 600; }
+  .contents { break-after: page; padding-top: 6mm; }
+  h2.plain { font-size: 22pt; margin-bottom: 20pt; }
+  .trow { display: flex; align-items: baseline; gap: 10pt; padding: 7pt 0; color: var(--text); max-width: 150mm; }
+  .tn { flex: 0 0 20pt; color: var(--muted); font-size: 10.5pt; font-variant-numeric: tabular-nums; }
+  .tt { flex: 1; } .tt b { display: block; color: var(--ink); font-size: 11.5pt; font-weight: 600; } .tt i { display: block; font-style: normal; color: var(--muted); font-size: 9.2pt; margin: 1pt 0 0; }
+  .pg { color: var(--ink); font-size: 10.5pt; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
 
 <div class="cover">
-  <svg width="300" viewBox="0 0 300 64" role="img" aria-label="Hornburg">
+  <svg class="cover-mark" viewBox="18 16 28 32" aria-hidden="true"><path fill="#79378b" fill-rule="evenodd" d="M18 16h6v6h5v-6h6v6h5v-6h6v32H18z M27 48V38a5 5 0 0 1 10 0v10z"/></svg>
+  <svg class="cover-logo" viewBox="0 0 300 64" role="img" aria-label="Hornburg">
     <rect width="64" height="64" rx="14" fill="#79378b"/>
     <path fill="#fff" fill-rule="evenodd" d="M18 16h6v6h5v-6h6v6h5v-6h6v32H18z M27 48V38a5 5 0 0 1 10 0v10z"/>
     <text x="80" y="32" dy="0.36em" font-size="36" letter-spacing="-1.2"><tspan font-weight="700" fill="#222637">horn</tspan><tspan font-weight="400" fill="#79378b">burg</tspan></text>
   </svg>
-  <div class="cover-mid">
-    <div class="kicker">A PLAIN-LANGUAGE GUIDE</div>
-    <h1>How it is built, how it is secured, and what it costs to run</h1>
-    <p class="lead">A secure online room for sharing confidential deal documents, running entirely on Cloudflare, where every page is stamped with the name of the person reading it.</p>
-  </div>
-  <div class="cover-facts">
-    <div><b>About $5.50</b><span>a month to run a pilot</span></div>
-    <div><b>21 of 31</b><span>Ansarada features covered</span></div>
-    <div><b>No servers</b><span>to rent, patch or back up</span></div>
+  <div class="cover-title">
+    <h1>How it is built,<br>how it is secured,<br>and what it costs to run</h1>
+    <p>A guide to the Hornburg data room, written for readers who are not technical.</p>
   </div>
   <div class="cover-foot">
-    <div>Pilot version<br><b>28 November 2026</b></div>
-    <div>Source code<br><a href="https://github.com/RuffBudda/hornburg"><b>github.com/RuffBudda/hornburg</b></a></div>
-    <div>Status<br><b>Not yet deployed or security-tested</b></div>
+    <span>Pilot version</span>
+    <span>28 November 2026</span>
+    <a href="https://github.com/RuffBudda/hornburg">github.com/RuffBudda/hornburg</a>
   </div>
 </div>
 
 <div class="contents">
   <h2 class="plain">Contents</h2>
-<a class="trow" href="#s1"><span class="tn">1</span><span class="tt"><b>At a glance</b><i>What Hornburg is, in one page</i></span><span class="dots"></span><span class="pg" data-for="1">0</span></a>
-<a class="trow" href="#s2"><span class="tn">2</span><span class="tt"><b>What it looks like</b><i>Pictures of the working product</i></span><span class="dots"></span><span class="pg" data-for="2">0</span></a>
-<a class="trow" href="#s3"><span class="tn">3</span><span class="tt"><b>A deal from start to finish</b><i>Who does what, step by step</i></span><span class="dots"></span><span class="pg" data-for="3">0</span></a>
-<a class="trow" href="#s4"><span class="tn">4</span><span class="tt"><b>Ansarada and Hornburg side by side</b><i>Feature by feature</i></span><span class="dots"></span><span class="pg" data-for="4">0</span></a>
-<a class="trow" href="#s5"><span class="tn">5</span><span class="tt"><b>How it is put together</b><i>The parts, in plain and in technical terms</i></span><span class="dots"></span><span class="pg" data-for="5">0</span></a>
-<a class="trow" href="#s6"><span class="tn">6</span><span class="tt"><b>How the watermark works</b><i>And who can see what</i></span><span class="dots"></span><span class="pg" data-for="6">0</span></a>
-<a class="trow" href="#s7"><span class="tn">7</span><span class="tt"><b>Security, and the SOC 2 check</b><i>What protects the documents, and what is missing</i></span><span class="dots"></span><span class="pg" data-for="7">0</span></a>
-<a class="trow" href="#s8"><span class="tn">8</span><span class="tt"><b>What it costs to run</b><i>Three sizes, and the price list behind them</i></span><span class="dots"></span><span class="pg" data-for="8">0</span></a>
-<a class="trow" href="#s9"><span class="tn">9</span><span class="tt"><b>Why Ansarada costs so much more</b><i>Its prices, its finances, and what the money buys</i></span><span class="dots"></span><span class="pg" data-for="9">0</span></a>
-<a class="trow" href="#s10"><span class="tn">10</span><span class="tt"><b>The code, and where each feature lives</b><i>A map for whoever maintains it</i></span><span class="dots"></span><span class="pg" data-for="10">0</span></a>
-<a class="trow" href="#s11"><span class="tn">11</span><span class="tt"><b>Deploy it yourself</b><i>Six steps, about ten minutes</i></span><span class="dots"></span><span class="pg" data-for="11">0</span></a>
-<a class="trow" href="#s12"><span class="tn">12</span><span class="tt"><b>Questions people ask</b><i>Short answers</i></span><span class="dots"></span><span class="pg" data-for="12">0</span></a>
-<a class="trow" href="#s13"><span class="tn">13</span><span class="tt"><b>Words used in this guide</b><i>A glossary</i></span><span class="dots"></span><span class="pg" data-for="13">0</span></a>
-  <p class="meta" style="margin-top:14pt">Written for readers who are not technical. Sections 5, 10 and 11 go further for the person who will look after the system; each starts with a plain explanation. Unfamiliar words are explained in section 13.</p>
+<a class="trow" href="#s1"><span class="tn">1</span><span class="tt"><b>At a glance</b><i>What Hornburg is, in one page</i></span><span class="pg" data-for="1">0</span></a>
+<a class="trow" href="#s2"><span class="tn">2</span><span class="tt"><b>What it looks like</b><i>Pictures of the working product</i></span><span class="pg" data-for="2">0</span></a>
+<a class="trow" href="#s3"><span class="tn">3</span><span class="tt"><b>A deal from start to finish</b><i>Who does what, step by step</i></span><span class="pg" data-for="3">0</span></a>
+<a class="trow" href="#s4"><span class="tn">4</span><span class="tt"><b>Ansarada and Hornburg side by side</b><i>Feature by feature</i></span><span class="pg" data-for="4">0</span></a>
+<a class="trow" href="#s5"><span class="tn">5</span><span class="tt"><b>How it is put together</b><i>The parts, in plain and in technical terms</i></span><span class="pg" data-for="5">0</span></a>
+<a class="trow" href="#s6"><span class="tn">6</span><span class="tt"><b>How the watermark works</b><i>And who can see what</i></span><span class="pg" data-for="6">0</span></a>
+<a class="trow" href="#s7"><span class="tn">7</span><span class="tt"><b>Security, and the SOC 2 check</b><i>What protects the documents, and what is missing</i></span><span class="pg" data-for="7">0</span></a>
+<a class="trow" href="#s8"><span class="tn">8</span><span class="tt"><b>What it costs to run</b><i>Three sizes, and the price list behind them</i></span><span class="pg" data-for="8">0</span></a>
+<a class="trow" href="#s9"><span class="tn">9</span><span class="tt"><b>Why Ansarada costs so much more</b><i>Its prices, its finances, and what the money buys</i></span><span class="pg" data-for="9">0</span></a>
+<a class="trow" href="#s10"><span class="tn">10</span><span class="tt"><b>The code, and where each feature lives</b><i>A map for whoever maintains it</i></span><span class="pg" data-for="10">0</span></a>
+<a class="trow" href="#s11"><span class="tn">11</span><span class="tt"><b>Deploy it yourself</b><i>Six steps, about ten minutes</i></span><span class="pg" data-for="11">0</span></a>
+<a class="trow" href="#s12"><span class="tn">12</span><span class="tt"><b>Questions people ask</b><i>Short answers</i></span><span class="pg" data-for="12">0</span></a>
+<a class="trow" href="#s13"><span class="tn">13</span><span class="tt"><b>Words used in this guide</b><i>A glossary</i></span><span class="pg" data-for="13">0</span></a>
+  <p class="meta" style="margin-top:18pt; max-width:150mm">Sections 5, 10 and 11 go further for whoever looks after the system. Unfamiliar words are explained in section 13.</p>
 </div>
 
 <section>
