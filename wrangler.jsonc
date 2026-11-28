@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hornburg",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "limits": { "cpu_ms": 300000 },
+  // Keeps request logs and errors in the Cloudflare dashboard.
+  "observability": { "enabled": true },
+  // Two-step sign-in (codes from an authenticator app). "off" hides it everywhere
+  // and nobody is asked for a code. Change to "on" and deploy again to offer it.
+  "vars": { "TWO_STEP": "off" },
+  "rules": [{ "type": "Data", "globs": ["**/*.ttf"], "fallthrough": true }],
+  "assets": {
+    "directory": "web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hornburg",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "hornburg-files" }],
+  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "RoomDO" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RoomDO"] }],
+  "queues": {
+    "producers": [{ "binding": "UPLOADS", "queue": "hornburg-uploads" }],
+    "consumers": [{ "queue": "hornburg-uploads", "max_batch_size": 1, "max_retries": 3 }]
+  }
+}

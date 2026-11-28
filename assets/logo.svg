@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-label="Hornburg">
+  <rect width="64" height="64" rx="14" fill="#79378b"/>
+  <path fill="#fff" fill-rule="evenodd" d="M18 16h6v6h5v-6h6v6h5v-6h6v32H18z M27 48V38a5 5 0 0 1 10 0v10z"/>
+  <text x="80" y="32" dy="0.36em" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="36" letter-spacing="-1.2"><tspan font-weight="700" fill="#222637">horn</tspan><tspan font-weight="400" fill="#79378b">burg</tspan></text>
+</svg>
