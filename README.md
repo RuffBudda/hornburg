@@ -2,6 +2,15 @@
 
 # Hornburg
 
+![Runs on Cloudflare Workers](https://img.shields.io/badge/runs%20on-Cloudflare%20Workers-F38020?logo=cloudflare&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![Hono](https://img.shields.io/badge/API-Hono-E36002?logo=hono&logoColor=white)
+![No server](https://img.shields.io/badge/servers-none-1d6b3a)
+![Status: pilot](https://img.shields.io/badge/status-pilot-79378b)
+![SOC 2: not certified](https://img.shields.io/badge/SOC%202-not%20certified-8a90a2)
+[![Last commit](https://img.shields.io/github/last-commit/RuffBudda/hornburg)](https://github.com/RuffBudda/hornburg/commits/main)
+
 A virtual data room that runs entirely on Cloudflare: Workers, R2, D1,
 Durable Objects and Queues. No server, no container, no email, no AI.
 
