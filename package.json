@@ -12,16 +12,16 @@
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",
     "fflate": "^0.8.4",
-    "hono": "^4.13.24",
+    "hono": "^4.13.27",
     "pdf-lib": "^1.17.1"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "^1.11.3",
-    "@cloudflare/workers-types": "^5.20261128.1",
+    "@cloudflare/vitest-plugin": "^1.13.0",
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@types/node": "^26.6.12",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2",
-    "wrangler": "^4.173.1"
+    "wrangler": "^4.176.0"
   },
   "allowScripts": {
     "workerd@1.20260815.1": true,
