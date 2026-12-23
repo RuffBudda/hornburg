@@ -2,7 +2,7 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
@@ -10,7 +10,7 @@ updates:
       root-deps: { patterns: ["*"] }
   - package-ecosystem: npm
     directory: /web
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
@@ -18,7 +18,7 @@ updates:
       web-deps: { patterns: ["*"] }
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]

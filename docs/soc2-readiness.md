@@ -46,7 +46,7 @@ Each line below is marked:
 | CC6.6 Boundary protection | Protection from outside threats | Built, with a gap | Same-origin check, HttpOnly Secure cookies, strict Content-Security-Policy, no third-party scripts. **Gap:** no rate limit per IP address |
 | CC6.7 Data in transit | Encryption between user and service | Cloudflare, built | TLS on every connection; the app sends HSTS |
 | CC6.8 Malicious software | Uploads checked | Partly built | Uploads must parse as PDF; files with JavaScript, launch actions or attachments are refused. **Gap:** no antivirus engine |
-| CC7.1 Vulnerability detection | Scanning and patching | Built, with a gap | CI fails on dependencies with known serious flaws; Dependabot proposes updates weekly. **Gap:** no penetration test |
+| CC7.1 Vulnerability detection | Scanning and patching | Built, with a gap | CI fails on dependencies with known serious flaws; Dependabot proposes updates monthly. **Gap:** no penetration test |
 | CC7.2 Anomaly monitoring | Logs collected and watched | Partly built | Audit trail per room; firm-wide log of sign-ins, failures, lockouts and account changes. **Gap:** nothing raises an alert |
 | CC7.3 to CC7.5 Incident response | A written plan, tested | Company | Nothing exists yet |
 | CC8.1 Change management | Changes reviewed, tested, approved | Partly built | Git history and CI. **Company:** turn on branch protection and require a second reviewer |
