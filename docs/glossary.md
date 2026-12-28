@@ -30,7 +30,6 @@ Plain-language meanings of the technical words used in this repository and in th
 | **D1** | Cloudflare's database service. Hornburg uses it for the short shared records: firms, people, sessions and the list of rooms. |
 | **Data room** | A secure online place where a seller shares confidential documents with possible buyers during a deal. |
 | **Database** | An organised store of records, such as the list of people or the logbook. |
-| **Dependabot** | A GitHub feature that proposes updates when a piece of software Hornburg relies on has a newer or safer version. |
 | **Dependency** | Software written by others that Hornburg relies on, such as the library that edits PDFs. |
 | **Deploy** | To publish the software to Cloudflare so people can use it. |
 | **Document index** | The numbered list of folders and documents in a room, such as 2.1 and 2.2. |
