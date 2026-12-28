@@ -35,7 +35,7 @@ Each line below is marked:
 | CC1 Control environment | Named owner for security, code of conduct, background checks | Company | Nothing exists yet |
 | CC2 Communication | Security policy staff have read; a way to report problems | Company, partly built | `SECURITY.md` gives outsiders a private reporting route. Internal policies do not exist |
 | CC3 Risk assessment | A written risk register, reviewed yearly | Company | The gap list in this file is a starting point |
-| CC4 Monitoring | Regular checks that controls still work | Company, partly built | CI runs 55 tests on every change. Nobody reviews the logs on a schedule yet |
+| CC4 Monitoring | Regular checks that controls still work | Company, partly built | 55 tests, run by hand. **Gap:** nothing runs them automatically when the code changes. Nobody reviews the logs on a schedule yet |
 | CC5 Control activities | Controls matched to risks | Company | Follows from CC3 |
 | CC6.1 Logical access | Sign-in, strong passwords, encryption | Built | 12-character minimum, scrypt hashes, lock after 5 failures, optional two-step sign-in that a room can make compulsory. `src/auth/`. **Two-step sign-in is switched off in the shipped configuration** (`TWO_STEP` in `wrangler.jsonc`); an auditor will expect it on |
 | CC6.1 Encryption at rest | Stored data encrypted | Cloudflare | R2, D1 and Durable Objects encrypt with AES-256 |
@@ -46,10 +46,10 @@ Each line below is marked:
 | CC6.6 Boundary protection | Protection from outside threats | Built, with a gap | Same-origin check, HttpOnly Secure cookies, strict Content-Security-Policy, no third-party scripts. **Gap:** no rate limit per IP address |
 | CC6.7 Data in transit | Encryption between user and service | Cloudflare, built | TLS on every connection; the app sends HSTS |
 | CC6.8 Malicious software | Uploads checked | Partly built | Uploads must parse as PDF; files with JavaScript, launch actions or attachments are refused. **Gap:** no antivirus engine |
-| CC7.1 Vulnerability detection | Scanning and patching | Built, with a gap | CI fails on dependencies with known serious flaws; dependency updates are done by hand. **Gap:** no automatic update proposals, no penetration test |
+| CC7.1 Vulnerability detection | Scanning and patching | Partly built | `npm audit` finds dependencies with known serious flaws; it and dependency updates are run by hand. **Gap:** no automatic scanning or update proposals, no penetration test |
 | CC7.2 Anomaly monitoring | Logs collected and watched | Partly built | Audit trail per room; firm-wide log of sign-ins, failures, lockouts and account changes. **Gap:** nothing raises an alert |
 | CC7.3 to CC7.5 Incident response | A written plan, tested | Company | Nothing exists yet |
-| CC8.1 Change management | Changes reviewed, tested, approved | Partly built | Git history and CI. **Company:** turn on branch protection and require a second reviewer |
+| CC8.1 Change management | Changes reviewed, tested, approved | Partly built | Git history; tests are run by hand. **Gap:** no automatic checks on changes (CI is written but switched off). **Company:** turn on branch protection and require a second reviewer |
 | CC9.1 Business continuity | Risk mitigation, recovery | Gap | See Availability |
 | CC9.2 Vendor management | Suppliers assessed | Company | One supplier, Cloudflare. File their SOC 2 report yearly |
 
