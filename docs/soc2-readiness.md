@@ -17,7 +17,7 @@ SOC 2, what does the product already cover, what does Cloudflare cover, and
 what is missing?
 
 **Result.** The product covers most of the technical controls an auditor looks
-for in access, logging and encryption. Eight product gaps remain (listed below).
+for in access, logging and encryption. Nine product gaps remain (listed below).
 None of the company-side work has been started, and that is the larger part of
 a SOC 2 audit.
 
@@ -85,7 +85,7 @@ addresses, IP addresses and browser details of everyone who signs in.
 | Retention and erasure | Gap | No retention period and no tool to erase one person's data |
 | Where data is stored | Gap | Not pinned to a region. Cloudflare can pin R2, D1 and Durable Objects to the EU; the deploy steps do not do it yet |
 
-## The eight product gaps, in the order I would close them
+## The nine product gaps, in the order I would close them
 
 1. **Independent penetration test.** Nothing replaces it, and buyers ask for the report.
 2. **Rate limit per IP address.** One Cloudflare WAF rule on `/api/auth/*`. No code needed, but it needs a custom domain.
@@ -95,6 +95,7 @@ addresses, IP addresses and browser details of everyone who signs in.
 6. **Antivirus scan of uploads.** Needs an outside scanning service; Workers cannot run one.
 7. **Encrypt the two-step secrets** with a key held as a Worker secret. Today they rely on Cloudflare's encryption at rest, so anyone with access to the D1 database could read them.
 8. **Region pinning and a retention period** for personal data.
+9. **Automatic checks on every change.** The tests and the scan for flawed dependencies are run by hand. A CI workflow is written but switched off; turning it on closes this.
 
 Two smaller points an auditor would raise:
 
